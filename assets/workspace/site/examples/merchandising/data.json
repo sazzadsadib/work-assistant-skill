@@ -1,0 +1,865 @@
+{
+  "schema": 3,
+  "sample": true,
+  "workspace": "Northwind Sourcing, Istanbul office",
+  "timezone": "Europe/Istanbul",
+  "updatedAt": "2026-11-27T09:40:00+03:00",
+  "updatedBy": "Work Assistant",
+  "stages": [
+    "Enquiry",
+    "Costing",
+    "Negotiation",
+    "Confirmed",
+    "Sampling",
+    "Materials in-house",
+    "Production",
+    "Shipped"
+  ],
+  "groups": [
+    {
+      "id": "F1",
+      "name": "Anka Knitwear",
+      "sub": "Istanbul"
+    },
+    {
+      "id": "F2",
+      "name": "Delta Sweaters",
+      "sub": "Bursa"
+    },
+    {
+      "id": "F3",
+      "name": "Blue Ridge Denim",
+      "sub": "Izmir"
+    },
+    {
+      "id": "F4",
+      "name": "Greenline Apparel",
+      "sub": "Denizli"
+    }
+  ],
+  "items": [
+    {
+      "id": "ORD-1042",
+      "group": "F1",
+      "title": "Fjord & Co",
+      "subtitle": "Men's piqué polo",
+      "qty": 12000,
+      "stage": "Sampling",
+      "keyDate": "2027-01-20",
+      "status": "at_risk"
+    },
+    {
+      "id": "ORD-1047",
+      "group": "F1",
+      "title": "Kestrel",
+      "subtitle": "Crew-neck tee, 3-pack",
+      "qty": 36000,
+      "stage": "Production",
+      "keyDate": "2026-12-18",
+      "status": "on_track"
+    },
+    {
+      "id": "ORD-1053",
+      "group": "F1",
+      "title": "Marketto",
+      "subtitle": "Ladies' rib tank",
+      "qty": 20000,
+      "stage": "Confirmed",
+      "keyDate": "2027-02-26",
+      "status": "on_track"
+    },
+    {
+      "id": "ORD-1038",
+      "group": "F2",
+      "title": "Linden",
+      "subtitle": "Girls' fleece hoodie",
+      "qty": 8400,
+      "stage": "Materials in-house",
+      "keyDate": "2027-01-08",
+      "status": "late"
+    },
+    {
+      "id": "ORD-1029",
+      "group": "F2",
+      "title": "Harbor",
+      "subtitle": "Men's crew sweatshirt",
+      "qty": 10500,
+      "stage": "Production",
+      "keyDate": "2026-12-05",
+      "status": "on_track"
+    },
+    {
+      "id": "ORD-1061",
+      "group": "F2",
+      "title": "Ellipse",
+      "subtitle": "Girls' cardigan",
+      "qty": 5200,
+      "stage": "Sampling",
+      "keyDate": "2027-02-15",
+      "status": "on_track"
+    },
+    {
+      "id": "ORD-1035",
+      "group": "F2",
+      "title": "Harbor",
+      "subtitle": "Men's quarter-zip",
+      "qty": 6800,
+      "stage": "Shipped",
+      "keyDate": "2026-11-14",
+      "status": "done"
+    },
+    {
+      "id": "ORD-1051",
+      "group": "F3",
+      "title": "Ellipse",
+      "subtitle": "Boys' jogger",
+      "qty": 6000,
+      "stage": "Sampling",
+      "keyDate": "2027-02-10",
+      "status": "at_risk"
+    },
+    {
+      "id": "ORD-1044",
+      "group": "F3",
+      "title": "Solana",
+      "subtitle": "Denim trucker jacket",
+      "qty": 7200,
+      "stage": "Production",
+      "keyDate": "2026-12-22",
+      "status": "at_risk"
+    },
+    {
+      "id": "ENQ-0215",
+      "group": "F3",
+      "title": "Solana",
+      "subtitle": "Linen-blend shirt",
+      "qty": 4000,
+      "stage": "Negotiation",
+      "keyDate": null,
+      "status": "on_track"
+    },
+    {
+      "id": "ORD-1057",
+      "group": "F4",
+      "title": "Meridian",
+      "subtitle": "Kids' pyjama set",
+      "qty": 15000,
+      "stage": "Materials in-house",
+      "keyDate": "2027-01-25",
+      "status": "on_track"
+    },
+    {
+      "id": "ORD-1063",
+      "group": "F4",
+      "title": "Pocketwise",
+      "subtitle": "Men's boxer brief, 2-pack",
+      "qty": 48000,
+      "stage": "Confirmed",
+      "keyDate": "2027-02-05",
+      "status": "on_track"
+    },
+    {
+      "id": "ENQ-0212",
+      "group": "F4",
+      "title": "Meridian",
+      "subtitle": "Kids' sleep tee",
+      "qty": 9000,
+      "stage": "Costing",
+      "keyDate": null,
+      "status": "on_track"
+    },
+    {
+      "id": "ORD-1019",
+      "group": "F4",
+      "title": "Pocketwise",
+      "subtitle": "Men's boxer brief, 2-pack",
+      "qty": 48000,
+      "stage": "Shipped",
+      "keyDate": "2026-11-20",
+      "status": "done"
+    }
+  ],
+  "chains": [
+    {
+      "item": "ORD-1042",
+      "process": "PP sample",
+      "deadline": {
+        "label": "Due to buyer",
+        "date": "2026-11-28"
+      },
+      "gate": {
+        "label": "Bulk cutting",
+        "date": "2026-12-08"
+      },
+      "steps": [
+        {
+          "step": "Sample program issued",
+          "start": "2026-11-12",
+          "planned": "2026-11-14",
+          "actual": "2026-11-14",
+          "status": "done"
+        },
+        {
+          "step": "Fabric cut",
+          "start": "2026-11-15",
+          "planned": "2026-11-18",
+          "actual": "2026-11-19",
+          "status": "done"
+        },
+        {
+          "step": "Sewing",
+          "start": "2026-11-19",
+          "planned": "2026-11-21",
+          "revisedStart": "2026-11-20",
+          "actual": "2026-11-25",
+          "status": "done"
+        },
+        {
+          "step": "Wash",
+          "start": "2026-11-22",
+          "planned": "2026-11-23",
+          "revisedStart": "2026-11-26",
+          "revised": "2026-11-27",
+          "status": "in_progress"
+        },
+        {
+          "step": "Finishing",
+          "start": "2026-11-24",
+          "planned": "2026-11-25",
+          "revisedStart": "2026-11-28",
+          "revised": "2026-11-29",
+          "status": "not_started"
+        },
+        {
+          "step": "Submit to buyer",
+          "start": "2026-11-26",
+          "planned": "2026-11-28",
+          "revisedStart": "2026-11-30",
+          "revised": "2026-12-01",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1047",
+      "process": "Bulk production",
+      "deadline": {
+        "label": "Ex-factory",
+        "date": "2026-12-18"
+      },
+      "steps": [
+        {
+          "step": "Cutting",
+          "start": "2026-11-08",
+          "planned": "2026-11-12",
+          "actual": "2026-11-12",
+          "status": "done"
+        },
+        {
+          "step": "Inspection booking",
+          "start": "2026-11-24",
+          "planned": "2026-11-26",
+          "revised": "2026-11-28",
+          "status": "not_started"
+        },
+        {
+          "step": "Sewing",
+          "start": "2026-11-13",
+          "planned": "2026-12-02",
+          "revised": "2026-12-02",
+          "status": "in_progress"
+        },
+        {
+          "step": "Finishing and packing",
+          "start": "2026-11-30",
+          "planned": "2026-12-09",
+          "status": "not_started"
+        },
+        {
+          "step": "Final inspection",
+          "start": "2026-12-13",
+          "planned": "2026-12-14",
+          "status": "not_started"
+        },
+        {
+          "step": "Ex-factory",
+          "start": "2026-12-17",
+          "planned": "2026-12-18",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1038",
+      "process": "Materials in-house",
+      "deadline": {
+        "label": "Cutting start",
+        "date": "2026-12-02"
+      },
+      "gate": {
+        "label": "Ex-factory",
+        "date": "2027-01-08"
+      },
+      "steps": [
+        {
+          "step": "Trims booking",
+          "start": "2026-11-03",
+          "planned": "2026-11-05",
+          "actual": "2026-11-05",
+          "status": "done"
+        },
+        {
+          "step": "Fabric in-house",
+          "start": "2026-11-10",
+          "planned": "2026-11-20",
+          "actual": "2026-11-21",
+          "status": "done"
+        },
+        {
+          "step": "Zip pullers in-house",
+          "start": "2026-11-10",
+          "planned": "2026-11-25",
+          "revised": "2026-11-29",
+          "status": "not_started"
+        },
+        {
+          "step": "Trims inspection",
+          "start": "2026-11-26",
+          "planned": "2026-11-27",
+          "revisedStart": "2026-11-30",
+          "revised": "2026-12-01",
+          "status": "not_started"
+        },
+        {
+          "step": "Cutting start",
+          "start": "2026-12-02",
+          "planned": "2026-12-02",
+          "revisedStart": "2026-12-03",
+          "revised": "2026-12-03",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1029",
+      "process": "Finishing and shipment",
+      "deadline": {
+        "label": "Ex-factory",
+        "date": "2026-12-05"
+      },
+      "steps": [
+        {
+          "step": "Sewing",
+          "start": "2026-11-05",
+          "planned": "2026-11-20",
+          "actual": "2026-11-20",
+          "status": "done"
+        },
+        {
+          "step": "Finishing and packing",
+          "start": "2026-11-21",
+          "planned": "2026-11-29",
+          "status": "in_progress"
+        },
+        {
+          "step": "Final inspection",
+          "start": "2026-12-01",
+          "planned": "2026-12-01",
+          "status": "not_started"
+        },
+        {
+          "step": "Ex-factory",
+          "start": "2026-12-04",
+          "planned": "2026-12-05",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1051",
+      "process": "Fit to PP sample",
+      "deadline": {
+        "label": "PP due to buyer",
+        "date": "2026-12-08"
+      },
+      "steps": [
+        {
+          "step": "Fit sample sent",
+          "start": "2026-11-12",
+          "planned": "2026-11-18",
+          "actual": "2026-11-18",
+          "status": "done"
+        },
+        {
+          "step": "Fit comments",
+          "start": "2026-11-19",
+          "planned": "2026-11-25",
+          "revised": "2026-11-29",
+          "status": "in_progress"
+        },
+        {
+          "step": "PP sample made",
+          "start": "2026-11-26",
+          "planned": "2026-12-05",
+          "revisedStart": "2026-11-30",
+          "revised": "2026-12-09",
+          "status": "not_started"
+        },
+        {
+          "step": "PP sample submitted",
+          "start": "2026-12-06",
+          "planned": "2026-12-08",
+          "revisedStart": "2026-12-10",
+          "revised": "2026-12-12",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1044",
+      "process": "Bulk production",
+      "deadline": {
+        "label": "Ex-factory",
+        "date": "2026-12-22"
+      },
+      "steps": [
+        {
+          "step": "Cutting",
+          "start": "2026-11-06",
+          "planned": "2026-11-12",
+          "actual": "2026-11-14",
+          "status": "done"
+        },
+        {
+          "step": "Sewing",
+          "start": "2026-11-13",
+          "planned": "2026-11-30",
+          "revisedStart": "2026-11-15",
+          "revised": "2026-12-03",
+          "status": "in_progress"
+        },
+        {
+          "step": "Wash",
+          "start": "2026-12-01",
+          "planned": "2026-12-06",
+          "revisedStart": "2026-12-04",
+          "revised": "2026-12-09",
+          "status": "not_started"
+        },
+        {
+          "step": "Finishing and packing",
+          "start": "2026-12-07",
+          "planned": "2026-12-12",
+          "revisedStart": "2026-12-10",
+          "revised": "2026-12-15",
+          "status": "not_started"
+        },
+        {
+          "step": "Final inspection",
+          "start": "2026-12-16",
+          "planned": "2026-12-17",
+          "revisedStart": "2026-12-18",
+          "revised": "2026-12-19",
+          "status": "not_started"
+        },
+        {
+          "step": "Ex-factory",
+          "start": "2026-12-21",
+          "planned": "2026-12-22",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1057",
+      "process": "Materials in-house",
+      "deadline": {
+        "label": "Cutting start",
+        "date": "2026-12-12"
+      },
+      "steps": [
+        {
+          "step": "Lab dip approval",
+          "start": "2026-11-05",
+          "planned": "2026-11-15",
+          "actual": "2026-11-17",
+          "status": "done"
+        },
+        {
+          "step": "Fabric in-house",
+          "start": "2026-11-16",
+          "planned": "2026-12-05",
+          "status": "in_progress"
+        },
+        {
+          "step": "Trims in-house",
+          "start": "2026-11-20",
+          "planned": "2026-12-08",
+          "status": "in_progress"
+        },
+        {
+          "step": "Cutting start",
+          "start": "2026-12-11",
+          "planned": "2026-12-12",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1053",
+      "process": "Lab dips and fabric",
+      "deadline": {
+        "label": "Fabric in-house",
+        "date": "2027-01-10"
+      },
+      "steps": [
+        {
+          "step": "Lab dips submitted",
+          "start": "2026-11-17",
+          "planned": "2026-11-21",
+          "actual": "2026-11-21",
+          "status": "done"
+        },
+        {
+          "step": "Lab dip approval",
+          "start": "2026-11-22",
+          "planned": "2026-12-01",
+          "status": "in_progress"
+        },
+        {
+          "step": "Fabric booking",
+          "start": "2026-12-02",
+          "planned": "2026-12-04",
+          "status": "not_started"
+        },
+        {
+          "step": "Fabric in-house",
+          "start": "2026-12-05",
+          "planned": "2027-01-10",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1061",
+      "process": "Proto to fit sample",
+      "deadline": {
+        "label": "Fit sample due",
+        "date": "2026-12-14"
+      },
+      "steps": [
+        {
+          "step": "Proto submitted",
+          "start": "2026-11-18",
+          "planned": "2026-11-24",
+          "actual": "2026-11-24",
+          "status": "done"
+        },
+        {
+          "step": "Proto comments",
+          "start": "2026-11-25",
+          "planned": "2026-12-04",
+          "status": "in_progress"
+        },
+        {
+          "step": "Fit sample",
+          "start": "2026-12-05",
+          "planned": "2026-12-14",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "item": "ORD-1063",
+      "process": "Pre-production",
+      "deadline": {
+        "label": "Lab dips due",
+        "date": "2026-12-02"
+      },
+      "steps": [
+        {
+          "step": "Order confirmed",
+          "start": "2026-11-20",
+          "planned": "2026-11-22",
+          "actual": "2026-11-22",
+          "status": "done"
+        },
+        {
+          "step": "Fabric booking",
+          "start": "2026-11-23",
+          "planned": "2026-11-30",
+          "status": "in_progress"
+        },
+        {
+          "step": "Lab dips submitted",
+          "start": "2026-11-25",
+          "planned": "2026-12-02",
+          "status": "in_progress"
+        }
+      ]
+    }
+  ],
+  "attention": [
+    {
+      "severity": "critical",
+      "title": "PP sample misses the 28 Nov date",
+      "detail": "Wash started 4 days late. Revised submission 1 Dec; bulk cutting needs approval by 8 Dec",
+      "item": "ORD-1042",
+      "due": "2026-11-28"
+    },
+    {
+      "severity": "critical",
+      "title": "Zip pullers not in-house",
+      "detail": "Supplier promised 25 Nov. No dispatch note yet; cutting starts 2 Dec",
+      "item": "ORD-1038",
+      "due": "2026-11-29"
+    },
+    {
+      "severity": "warning",
+      "title": "Sewing 3 days behind",
+      "detail": "Line output 640 a day against 720 planned. Ex-factory 22 Dec has 3 days of slack left",
+      "item": "ORD-1044",
+      "due": "2026-12-03"
+    },
+    {
+      "severity": "warning",
+      "title": "Fit comments: 9 days, no reply",
+      "detail": "Fit sample sent 18 Nov by DHL. A chaser is drafted",
+      "item": "ORD-1051",
+      "due": null
+    },
+    {
+      "severity": "warning",
+      "title": "Final inspection not booked",
+      "detail": "The buyer's QA office has not replied since 24 Nov",
+      "item": "ORD-1047",
+      "due": "2026-11-28"
+    },
+    {
+      "severity": "info",
+      "title": "Costing due to Meridian",
+      "detail": "Target FOB $2.10; current sheet comes to $2.24",
+      "item": "ENQ-0212",
+      "due": "2026-11-28"
+    }
+  ],
+  "waiting": [
+    {
+      "item": "ORD-1051",
+      "what": "Fit sample",
+      "with": "Ellipse",
+      "since": "2026-11-18",
+      "ref": "DHL 4821 5530 17",
+      "status": "waiting"
+    },
+    {
+      "item": "ORD-1053",
+      "what": "Lab dips, 3 shades",
+      "with": "Marketto",
+      "since": "2026-11-21",
+      "ref": "FedEx 7790 1182 4410",
+      "status": "waiting"
+    },
+    {
+      "item": "ORD-1061",
+      "what": "Proto sample",
+      "with": "Ellipse",
+      "since": "2026-11-24",
+      "ref": "DHL 4821 5541 88",
+      "status": "waiting"
+    },
+    {
+      "item": "ENQ-0215",
+      "what": "Proto sample",
+      "with": "Solana",
+      "since": "2026-11-24",
+      "ref": "DHL 4821 5541 02",
+      "status": "waiting"
+    },
+    {
+      "item": "ORD-1038",
+      "what": "Size set",
+      "with": "Linden",
+      "since": "2026-11-25",
+      "ref": "DHL 4821 5546 93",
+      "status": "waiting"
+    },
+    {
+      "item": "ORD-1047",
+      "what": "Shipment sample",
+      "with": "Kestrel",
+      "since": "2026-11-12",
+      "ref": "DHL 4821 5498 60",
+      "status": "approved",
+      "resultOn": "2026-11-22"
+    }
+  ],
+  "mail": {
+    "asOf": "2026-11-27T09:40:00+03:00",
+    "unread": 14,
+    "important": 4,
+    "watching": 5,
+    "needsReply": [
+      {
+        "channel": "Email",
+        "from": "Lena Berg, Fjord & Co",
+        "subject": "PP sample timing for FC-24P-118",
+        "item": "ORD-1042",
+        "received": "2026-11-26"
+      },
+      {
+        "channel": "Slack #merch",
+        "from": "Sam",
+        "subject": "Needs the PP approval photo by Thursday",
+        "item": "ORD-1042",
+        "received": "2026-11-27"
+      },
+      {
+        "channel": "Email",
+        "from": "ZipCo Fasteners",
+        "subject": "Re: Zip puller dispatch for PO 55180",
+        "item": "ORD-1038",
+        "received": "2026-11-25"
+      },
+      {
+        "from": "Kestrel QA",
+        "subject": "Inspection slots, week 50",
+        "item": "ORD-1047",
+        "received": "2026-11-24"
+      },
+      {
+        "from": "Ana Ruiz, Solana",
+        "subject": "Counter-offer on linen-blend shirt",
+        "item": "ENQ-0215",
+        "received": "2026-11-26"
+      },
+      {
+        "from": "Meridian sourcing",
+        "subject": "Reminder: sleep tee costing",
+        "item": "ENQ-0212",
+        "received": "2026-11-27"
+      },
+      {
+        "from": "Blue Ridge Denim, IE",
+        "subject": "Line 3 output, week 48",
+        "item": "ORD-1044",
+        "received": "2026-11-27"
+      }
+    ],
+    "savedForLater": [
+      {
+        "from": "Ellipse technical",
+        "subject": "Updated measurement chart, boys' jogger",
+        "item": "ORD-1051",
+        "received": "2026-11-20"
+      },
+      {
+        "from": "Pacific Freight",
+        "subject": "December vessel schedule, Izmir",
+        "item": null,
+        "received": "2026-11-23"
+      },
+      {
+        "from": "Harbor compliance",
+        "subject": "Chemical test report request",
+        "item": "ORD-1029",
+        "received": "2026-11-25"
+      }
+    ]
+  },
+  "tasks": {
+    "list": "Work",
+    "asOf": "2026-11-27T09:40:00+03:00",
+    "lastSync": "2026-11-27T09:40:00+03:00",
+    "items": [
+      {
+        "title": "Chase wash report: Fjord & Co polo (ORD-1042)",
+        "due": "2026-11-27",
+        "item": "ORD-1042",
+        "notes": "Wash must finish today so finishing starts tomorrow",
+        "status": "open",
+        "ref": "ORD-1042/PP sample/4"
+      },
+      {
+        "title": "15:00 Call ZipCo about zip pullers",
+        "due": "2026-11-27",
+        "time": "15:00",
+        "item": "ORD-1038",
+        "notes": "Ask for the dispatch note number",
+        "status": "open",
+        "ref": "ORD-1038/followup/zip"
+      },
+      {
+        "title": "Book final inspection: Kestrel tee",
+        "due": "2026-11-26",
+        "item": "ORD-1047",
+        "notes": "Slots in week 50; QA has not replied since 24 Nov",
+        "status": "open",
+        "ref": "ORD-1047/Bulk production/2"
+      },
+      {
+        "title": "Send chaser for fit comments (Ellipse)",
+        "due": "2026-11-27",
+        "item": "ORD-1051",
+        "notes": "Draft ready in the notes of this task",
+        "status": "open",
+        "ref": "ORD-1051/followup/fit"
+      },
+      {
+        "title": "Send sleep tee costing to Meridian",
+        "due": "2026-11-28",
+        "item": "ENQ-0212",
+        "notes": "Target FOB $2.10, sheet at $2.24",
+        "status": "open",
+        "ref": "ENQ-0212/followup/costing"
+      },
+      {
+        "title": "Confirm PP finishing slot with Demir",
+        "due": "2026-11-28",
+        "item": "ORD-1042",
+        "status": "open",
+        "ref": "ORD-1042/PP sample/5"
+      },
+      {
+        "title": "Book courier for size set (Linden)",
+        "due": "2026-11-25",
+        "item": "ORD-1038",
+        "status": "done",
+        "doneOn": "2026-11-26",
+        "ref": "ORD-1038/followup/courier"
+      }
+    ]
+  },
+  "activity": [
+    {
+      "at": "2026-11-27T09:12:00+03:00",
+      "text": "Marked PP sewing complete",
+      "evidence": "Factory email: sewing done, sent to wash",
+      "item": "ORD-1042"
+    },
+    {
+      "at": "2026-11-27T08:30:00+03:00",
+      "text": "Moved wash, finishing and inspection by 3 days",
+      "evidence": "Line output report, week 48",
+      "item": "ORD-1044"
+    },
+    {
+      "at": "2026-11-26T18:40:00+03:00",
+      "text": "Closed \"Book courier for size set\"",
+      "evidence": "Ticked in Google Tasks by Elif",
+      "item": "ORD-1038"
+    },
+    {
+      "at": "2026-11-26T11:30:00+03:00",
+      "text": "Logged size set dispatch",
+      "evidence": "Courier booking email, DHL 4821 5546 93",
+      "item": "ORD-1038"
+    },
+    {
+      "at": "2026-11-25T15:20:00+03:00",
+      "text": "Created 4 tasks for lab dips and fabric",
+      "evidence": "Order confirmation from Marketto",
+      "item": "ORD-1053"
+    }
+  ]
+}

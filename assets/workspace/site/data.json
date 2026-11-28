@@ -1,0 +1,24 @@
+{
+  "schema": 3,
+  "workspace": "Your work assistant is setting up",
+  "timezone": "UTC",
+  "updatedAt": "2026-01-01T09:00:00Z",
+  "updatedBy": "Work Assistant",
+  "stages": [],
+  "groups": [],
+  "items": [],
+  "chains": [],
+  "attention": [
+    {
+      "severity": "info",
+      "title": "Setting up: learning how your work runs",
+      "detail": "This dashboard fills in as soon as setup is finished",
+      "item": null,
+      "due": null
+    }
+  ],
+  "waiting": [],
+  "agenda": [],
+  "levels": [],
+  "activity": []
+}

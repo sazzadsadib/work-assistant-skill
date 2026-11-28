@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "title": "Overview",
+  "labels": {},
+  "tiles": [
+    "openItems",
+    "onTrackPct",
+    "stepsBehind",
+    "waiting"
+  ],
+  "components": [],
+  "sections": [
+    "groupFilter",
+    "tiles",
+    [
+      "attention",
+      "tasks"
+    ],
+    [
+      "goals",
+      "habits"
+    ],
+    "practice",
+    [
+      "groupHealth",
+      "pipeline"
+    ],
+    "calendar",
+    [
+      "schedule",
+      "agenda"
+    ],
+    "itemTable",
+    [
+      "waiting",
+      "mail"
+    ],
+    "levels",
+    "activity"
+  ]
+}
