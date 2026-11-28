@@ -79,6 +79,14 @@ const invisible = new RegExp("[" + [0x200b, 0x200c, 0x200d, 0x2060, 0x2062, 0x20
 for (const f of walk(skill)) {
   if (invisible.test(readFileSync(f, "utf8"))) bad("invisible character in " + relative(root, f));
 }
+// The README copy of the rules must match the skill, and its links to its own headings must work
+const readme = readFileSync(join(root, "README.md"), "utf8");
+const numbered = (t) => t.split("\n").map((l) => l.trim()).filter((l) => /^(\d{1,2}\. |- )/.test(l));
+const fullCopy = (readme.split("### Full rules")[1] || "").split("</details>")[0];
+numbered(rulesBlock).every((l) => numbered(fullCopy).includes(l)) ? ok("README full rules match SKILL.md") : bad("README full rules differ from SKILL.md");
+const slug = (h) => h.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, "").replace(/ /g, "-");
+const headings = new Set([...readme.replace(/```[\s\S]*?```/g, "").matchAll(/^#{1,4} (.+)$/gm)].map((m) => slug(m[1])));
+for (const m of readme.matchAll(/\]\(#([^)]+)\)/g)) if (!headings.has(m[1])) bad("README link to a missing heading: #" + m[1]);
 note && note.length <= 600 ? ok("memory note: " + note.length + " chars") : bad("SKILL.md needs a memory note of 600 characters or less");
 for (const f of walk(skill)) {
   if (/\b(AGENTS|CLAUDE|GEMINI|SOUL)\.md\b/.test(readFileSync(f, "utf8"))) bad("the skill must not point an agent at its instruction files: " + relative(root, f));

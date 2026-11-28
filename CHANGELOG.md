@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README rewritten as a step-by-step guide for each app, including where SOUL.md, memory and instructions live, Google setup, daily use and fixes.
+
 ## 2.2.1 (2026-11-29)
 
 - Released under the MIT license.
