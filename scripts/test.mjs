@@ -73,6 +73,12 @@ for (const need of ["openclaw skills install", "hermes skills install", "gemini 
   if (!install.includes(need)) bad("INSTALL.md is missing: " + need);
 }
 const note = (md.split("## Memory note")[1] || "").match(/```\r?\n([\s\S]*?)```/)?.[1].trim() || "";
+// Invisible characters hide text from people, and install scanners block skills that contain them
+const invisible = new RegExp("[" + [0x200b, 0x200c, 0x200d, 0x2060, 0x2062, 0x2063, 0x2064, 0xfeff, 0x202a, 0x202b, 0x202c, 0x202d, 0x202e, 0x2066, 0x2067, 0x2068, 0x2069]
+  .map((c) => String.fromCharCode(c)).join("") + "]");
+for (const f of walk(skill)) {
+  if (invisible.test(readFileSync(f, "utf8"))) bad("invisible character in " + relative(root, f));
+}
 note && note.length <= 600 ? ok("memory note: " + note.length + " chars") : bad("SKILL.md needs a memory note of 600 characters or less");
 for (const f of walk(skill)) {
   if (/\b(AGENTS|CLAUDE|GEMINI|SOUL)\.md\b/.test(readFileSync(f, "utf8"))) bad("the skill must not point an agent at its instruction files: " + relative(root, f));

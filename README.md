@@ -110,4 +110,4 @@ The `openclaw` branch is generated from `skills/work-assistant/` by CI, because 
 
 ## License
 
-No license has been chosen yet, so all rights are reserved for now.
+[MIT](LICENSE).

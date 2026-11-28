@@ -482,7 +482,7 @@ button:focus-visible, select:focus-visible, tr:focus-visible, .att:focus-visible
   }
 
   // ---------- load and refresh ----------
-  function getText(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function (t) { return t.replace(/^﻿/, ""); }); }
+  function getText(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function (t) { return t.replace(/^\uFEFF/, ""); }); }
 
   function check(d) {
     var problems = [];

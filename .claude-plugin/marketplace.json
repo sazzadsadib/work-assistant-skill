@@ -6,6 +6,7 @@
     {
       "name": "work-assistant",
       "source": "./",
+      "license": "MIT",
       "description": "Keeps one person's tasks, deadlines, reminders and dashboard in order."
     }
   ]

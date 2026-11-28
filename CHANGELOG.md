@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.1 (2026-11-29)
+
+- Released under the MIT license.
+- Removed two invisible byte order mark characters that the Hermes Agent install scanner reports, which would have blocked a community install.
+
 ## 2.2 (2026-11-29)
 
 Fixed

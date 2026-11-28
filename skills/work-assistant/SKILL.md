@@ -1,9 +1,10 @@
 ---
 name: work-assistant
 description: Work assistant for any job or study. Keeps tasks with deadlines, syncs hourly, reads email and chat only, sends a dashboard. Use in every chat and run.
+license: MIT
 compatibility: Needs a task app or calendar. A persistent folder and a scheduler unlock every feature.
 metadata:
-  version: "2.2"
+  version: "2.2.1"
 ---
 
 # Work Assistant
