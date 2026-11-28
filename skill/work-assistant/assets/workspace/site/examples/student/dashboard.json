@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "title": "Study desk",
+  "labels": {
+    "item": "chapter", "items": "chapters",
+    "group": "subject", "groups": "subjects", "allGroups": "All subjects",
+    "keyDate": "Test exam", "title": "Chapter", "subtitle": "Topic",
+    "groupHealth": "Subjects", "pipeline": "Syllabus by stage", "calendar": "Test exam dates",
+    "itemTable": "Syllabus", "waiting": "Waiting on teachers", "agenda": "Classes and tests",
+    "tasks": "Study tasks", "habits": "Routine", "practice": "Practice and quizzes", "mail": "Notices and messages",
+    "status": { "done": "Exam-ready" }
+  },
+  "tiles": [
+    { "label": "Chapters exam-ready", "of": "items", "op": "count", "where": { "stage": "Exam-ready" } },
+    { "label": "Quizzes this week", "of": "practice.sessions", "op": "count", "within": { "field": "date", "period": "week" } },
+    "stepsBehind",
+    "nextKeyDate"
+  ],
+  "sections": [
+    "groupFilter",
+    "tiles",
+    ["attention", "tasks"],
+    ["goals", "habits"],
+    "practice",
+    ["agenda", "mail"],
+    ["groupHealth", "pipeline"],
+    "schedule",
+    "itemTable",
+    "waiting",
+    "activity"
+  ]
+}

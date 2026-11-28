@@ -1,0 +1,1319 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Work OS Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
+<style>
+/* Work OS dashboard template. The design below is LOCKED: agents change dashboard.json and data.json, never this file.
+   Light only: frosted glass panels over soft colour fields, neumorphic raised and pressed controls, motion that carries meaning.
+   Signature: item IDs as small hang tags with a punched hole. */
+:root {
+  color-scheme: light;
+  --bg: #e7ebf1;
+  --surface: #ffffff;
+  --glass: rgba(255, 255, 255, 0.56);
+  --glass-strong: rgba(255, 255, 255, 0.84);
+  --edge: rgba(255, 255, 255, 0.85);
+  --raised: rgba(255, 255, 255, 0.55);
+  --well: #e4e9f0;
+  --line: rgba(30, 40, 62, 0.08);
+  --line-strong: rgba(30, 40, 62, 0.16);
+  --text-1: #141a26;
+  --text-2: #465063;
+  --text-3: #687286;
+  --accent: #3552a8;
+  --good: #2f9e5e;
+  --warn: #c7700f;
+  --bad: #d23c3c;
+  --good-soft: rgba(47, 158, 94, 0.14);
+  --warn-soft: rgba(199, 112, 15, 0.15);
+  --bad-soft: rgba(210, 60, 60, 0.13);
+  --plan: rgba(30, 40, 62, 0.16);
+  --out: 12px 12px 28px rgba(140, 156, 184, 0.32), -10px -10px 26px rgba(255, 255, 255, 0.9);
+  --out-sm: 4px 4px 10px rgba(140, 156, 184, 0.35), -4px -4px 10px rgba(255, 255, 255, 0.95);
+  --in: inset 3px 3px 7px rgba(140, 156, 184, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.95);
+  --in-sm: inset 2px 2px 4px rgba(140, 156, 184, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+  --font-ui: "IBM Plex Sans", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: 32px;
+}
+@media (max-width: 720px) { :root { --gutter: 16px; } }
+
+* { box-sizing: border-box; }
+body { color: var(--text-1); font-family: var(--font-ui); font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased; background: var(--bg); min-height: 100vh; }
+body::before {
+  content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 38% at 12% 8%, rgba(108, 136, 226, 0.30), transparent 70%),
+    radial-gradient(38% 36% at 92% 18%, rgba(86, 196, 186, 0.24), transparent 70%),
+    radial-gradient(46% 40% at 50% 98%, rgba(238, 168, 136, 0.24), transparent 70%),
+    radial-gradient(30% 30% at 78% 70%, rgba(170, 150, 230, 0.16), transparent 70%);
+}
+.wrap {
+  max-width: 1440px; margin: 0 auto; display: grid; gap: 16px;
+  padding-block: 24px 48px;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--text-3); }
+.small { font-size: 12px; line-height: 16px; }
+.t-bad { color: var(--bad); } .t-warn { color: var(--warn); } .t-good { color: var(--good); }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.top h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 500; text-wrap: balance; }
+.top .who { color: var(--text-2); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-3); font-size: 13px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; padding: 4px 10px; border-radius: 8px; background: var(--glass-strong); box-shadow: var(--out-sm); color: var(--text-2); white-space: nowrap; }
+.chip.mono { font-family: var(--font-mono); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); font-weight: 500; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); font-weight: 500; }
+.chip.good { background: var(--good-soft); color: var(--good); font-weight: 500; }
+.live { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--good); display: inline-block; }
+.live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; }
+.live.stale { background: var(--warn); }
+
+/* Group filter */
+.filter { position: relative; display: flex; gap: 6px; padding: 6px; border-radius: 14px; background: var(--well); box-shadow: var(--in); overflow-x: auto; scrollbar-width: none; justify-self: start; max-width: 100%; }
+.filter::-webkit-scrollbar { display: none; }
+.filter button {
+  position: relative; z-index: 1; appearance: none; border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 13px;
+  padding: 8px 14px; border-radius: 10px; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: color 160ms var(--ease);
+}
+.filter button:hover, .filter button[aria-pressed="true"] { color: var(--text-1); }
+.filter button:active { transform: scale(0.98); }
+.filter button .n { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.filter .pill { position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; z-index: 0; border-radius: 10px; background: var(--glass-strong); box-shadow: var(--out-sm); transition: transform 420ms var(--ease), width 420ms var(--ease); }
+
+/* Panels */
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.panel {
+  position: relative; min-width: 0;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--edge); border-radius: 22px; box-shadow: var(--out);
+  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+.panel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--angle),
+    rgba(108, 136, 226, 0) 0deg, rgba(108, 136, 226, 0.85) 60deg, rgba(86, 196, 186, 0.8) 120deg,
+    rgba(255, 255, 255, 0) 180deg, rgba(238, 168, 136, 0.8) 250deg, rgba(170, 150, 230, 0.7) 310deg, rgba(108, 136, 226, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.75;
+}
+.panel:hover { transform: translateY(-2px); box-shadow: 16px 16px 36px rgba(140, 156, 184, 0.38), -12px -12px 30px rgba(255, 255, 255, 0.95); }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 16px 20px 12px; }
+.panel-head h2 { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; }
+.panel-head .aside { color: var(--text-3); font-size: 13px; }
+.panel-body { padding: 0 20px 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-3); font-size: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.row { display: grid; gap: 16px; align-items: start; }
+.row.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.row.wide-left { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+
+/* Number tiles */
+.stats { display: grid; grid-template-columns: repeat(var(--tiles, 4), minmax(0, 1fr)); gap: 16px; }
+.stat { padding: 16px 20px; display: grid; gap: 4px; overflow: hidden; }
+.stat .label { color: var(--text-2); font-size: 13px; }
+.stat .figure { font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; transition: color 300ms var(--ease); }
+.stat .sub { color: var(--text-3); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.stat .sub b { font-weight: 500; }
+.stat.hot::before {
+  background: conic-gradient(from var(--angle),
+    rgba(210, 60, 60, 0) 0deg, rgba(210, 60, 60, 0.9) 70deg, rgba(199, 112, 15, 0.85) 150deg,
+    rgba(210, 60, 60, 0) 220deg, rgba(210, 60, 60, 0.6) 300deg, rgba(210, 60, 60, 0) 360deg);
+  opacity: 0.9;
+}
+.stat::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%);
+  background-size: 260% 100%; background-position: 160% 0;
+}
+.ring { position: absolute; right: 20px; top: 50%; width: 64px; height: 64px; margin-top: -32px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 7; stroke-linecap: round; }
+.ring .bg { stroke: var(--well); }
+.ring .fg { stroke-dasharray: 163.4; stroke-dashoffset: 163.4; transition: stroke-dashoffset 1100ms var(--ease), stroke 300ms var(--ease); }
+
+/* Status colours */
+.s-on_track { background: var(--good); }
+.s-at_risk { background: var(--warn); }
+.s-late { background: var(--bad); }
+.s-done { background: var(--text-3); opacity: 0.45; }
+
+/* Stacked bars */
+.bars { display: grid; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 136px minmax(0, 1fr) 40px; align-items: center; gap: 12px; border-radius: 8px; }
+.bar-row.click { cursor: pointer; padding: 6px 8px; margin: -6px -8px; transition: background-color 160ms var(--ease), opacity 160ms var(--ease); }
+.bar-row.click:hover { background: var(--raised); }
+.bar-row.dim { opacity: 0.4; }
+.bar-row .name { display: grid; min-width: 0; }
+.bar-row .name b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .name span { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.bar-row .count { text-align: right; font-family: var(--font-mono); font-size: 13px; color: var(--text-2); }
+.pipe .bar-row .name b { font-weight: 400; color: var(--text-2); }
+.track { height: 14px; padding: 3px; border-radius: 7px; background: var(--well); box-shadow: var(--in-sm); overflow: hidden; }
+.stack { display: flex; height: 100%; gap: 2px; transform-origin: left center; }
+.stack i { display: block; height: 100%; border-radius: 4px; }
+
+/* Hang tag, the signature: item IDs only */
+.tag {
+  position: relative; display: inline-flex; align-items: center;
+  font-family: var(--font-mono); font-size: 12px; line-height: 16px; white-space: nowrap;
+  padding: 2px 8px 2px 18px; border-radius: 4px;
+  border: 1px solid var(--line-strong); color: var(--text-1); background: var(--glass-strong);
+}
+.tag::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; border: 1px solid var(--text-3); background: var(--bg); }
+
+/* Charts */
+.scroll-x { overflow-x: auto; overflow-y: hidden; }
+svg text { font-family: var(--font-ui); }
+.cal { display: block; width: 100%; min-width: 640px; height: auto; }
+.gantt { display: block; width: 100%; min-width: 680px; height: auto; }
+.ax { fill: var(--text-3); font-family: var(--font-mono); font-size: 11px; }
+.gridl { stroke: var(--line); }
+.lane-label { fill: var(--text-1); font-size: 13px; font-weight: 500; }
+.lane-sub { fill: var(--text-3); font-size: 11px; }
+.dot-label { fill: var(--text-2); font-size: 11px; }
+.dot { cursor: pointer; transition: transform 160ms var(--ease); transform-box: fill-box; transform-origin: center; }
+.dot:hover { transform: scale(1.25); }
+.halo { transform-box: fill-box; transform-origin: center; }
+.step-label { fill: var(--text-1); font-size: 13px; }
+.step-label.done { fill: var(--text-3); }
+.slip { font-family: var(--font-mono); font-size: 12px; }
+.mark-label { font-size: 12px; font-weight: 500; }
+.pick { position: relative; display: inline-flex; max-width: 100%; }
+.pick select {
+  appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; color: var(--text-1);
+  background: var(--well); border: 0; border-radius: 12px; box-shadow: var(--in-sm);
+  padding: 8px 36px 8px 14px; cursor: pointer; max-width: 100%; transition: box-shadow 160ms var(--ease);
+}
+.pick select:hover { box-shadow: var(--in); }
+.pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg); pointer-events: none; }
+.sched-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.g-legend { margin-top: 12px; }
+.g-legend i { height: 6px; width: 14px; }
+
+/* Lists */
+.list { list-style: none; margin: 0; padding: 0; }
+.att { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 4px 12px; padding: 12px 20px; border-top: 1px solid var(--line); cursor: pointer; transition: background-color 160ms var(--ease); }
+.att:hover { background: var(--raised); }
+.att .sev { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; }
+.att .title { font-weight: 500; }
+.att .foot { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sev-critical { background: var(--bad); position: relative; } .sev-warning { background: var(--warn); } .sev-info { background: var(--text-3); }
+.sev-critical::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--bad); }
+
+table { width: 100%; border-collapse: collapse; min-width: 820px; }
+th, td { text-align: left; padding: 0 12px; height: 48px; border-top: 1px solid var(--line); vertical-align: middle; }
+th { height: 36px; font-size: 12px; font-weight: 400; color: var(--text-3); border-top: 0; }
+th:first-child, td:first-child { padding-left: 20px; }
+th:last-child, td:last-child { padding-right: 20px; }
+td.r, th.r { text-align: right; }
+tbody tr { cursor: pointer; transition: background-color 160ms var(--ease); }
+tbody tr:hover { background: var(--raised); }
+.stage-bar { display: flex; gap: 2px; margin-bottom: 4px; }
+.stage-bar i { display: block; width: 12px; height: 4px; border-radius: 2px; background: rgba(30, 40, 62, 0.09); }
+.stage-bar i.past { background: var(--text-3); opacity: 0.5; }
+.stage-bar i.now { background: var(--accent); }
+.status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.status i { width: 8px; height: 8px; border-radius: 50%; }
+
+.wait { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 12px 20px; border-top: 1px solid var(--line); cursor: pointer; }
+.wait .what { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wait .days { font-family: var(--font-mono); font-size: 13px; }
+.wait .meter { grid-column: 1 / -1; height: 10px; padding: 2px; border-radius: 5px; background: var(--well); box-shadow: var(--in-sm); overflow: hidden; }
+.wait .meter i { display: block; height: 100%; border-radius: 3px; background: var(--text-3); opacity: 0.55; transform-origin: left center; }
+.wait .meter i.long { background: var(--warn); opacity: 1; }
+.mail-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; padding: 0 20px 16px; }
+.mail-nums div { background: var(--well); box-shadow: var(--in); border-radius: 14px; padding: 12px 14px; display: grid; }
+.mail-nums b { font-size: 22px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.mail-nums span { font-size: 12px; color: var(--text-3); }
+.mail { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 20px; border-top: 1px solid var(--line); align-items: center; }
+.mail .from { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail .subj { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; grid-column: 1; }
+.mail .side { grid-row: 1 / span 2; grid-column: 2; display: grid; justify-items: end; gap: 4px; }
+.age { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.age.old { color: var(--warn); }
+.act { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 20px; border-top: 1px solid var(--line); align-items: center; }
+.act time { color: var(--text-3); font-family: var(--font-mono); font-size: 12px; }
+.act .ev { grid-column: 2; color: var(--text-3); font-size: 13px; }
+.act .tag { grid-row: 1 / span 2; grid-column: 3; }
+
+.empty { padding: 16px 20px 20px; color: var(--text-3); }
+.error { padding: 16px 20px; color: var(--bad); }
+.foot-note { color: var(--text-3); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+button:focus-visible, select:focus-visible, tr:focus-visible, .att:focus-visible, .bar-row:focus-visible, .dot:focus-visible, .wait:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Tones shared by built-in and custom components */
+.tone-good { background: var(--good); } .tone-warn { background: var(--warn); } .tone-bad { background: var(--bad); }
+.tone-accent { background: var(--accent); } .tone-muted { background: var(--text-3); opacity: 0.55; }
+.t-accent { color: var(--accent); } .t-muted { color: var(--text-3); }
+
+/* Agenda */
+.agenda-day { padding: 10px 20px 4px; font-size: 12px; color: var(--text-3); border-top: 1px solid var(--line); }
+.slot { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 2px 12px; padding: 8px 20px; align-items: center; }
+.slot time { font-family: var(--font-mono); font-size: 13px; color: var(--text-1); }
+.slot .sub { grid-column: 2; color: var(--text-3); font-size: 12px; line-height: 16px; }
+.slot.now time { color: var(--accent); font-weight: 500; }
+.slot.past { opacity: 0.5; }
+
+/* Levels and progress */
+.lv { display: grid; grid-template-columns: 136px minmax(0, 1fr) 88px; gap: 12px; align-items: center; }
+.lv .name { display: grid; min-width: 0; }
+.lv .name b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv .name span { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.lv .val { text-align: right; font-family: var(--font-mono); font-size: 13px; color: var(--text-2); }
+.fill { display: block; height: 100%; border-radius: 4px; transform-origin: left center; }
+.track.rel { position: relative; overflow: visible; }
+.track.big { height: 18px; padding: 4px; border-radius: 9px; }
+.target-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text-1); border-radius: 1px; }
+.prog { display: grid; gap: 8px; margin-bottom: 16px; }
+.prog-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.prog-top b { font-size: 28px; line-height: 36px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.prog-top span { color: var(--text-3); }
+.line-chart { display: block; width: 100%; height: auto; }
+
+/* Tasks */
+.task { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 20px; border-top: 1px solid var(--line); align-items: center; }
+.task .box { width: 16px; height: 16px; border-radius: 5px; box-shadow: var(--in-sm); background: var(--well); }
+.task.done .box { background: var(--good); box-shadow: none; }
+.task.done .t { color: var(--text-3); text-decoration: line-through; }
+.task .when { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); text-align: right; white-space: nowrap; }
+.task .when.over { color: var(--bad); } .task .when.today { color: var(--accent); }
+.task .sub { grid-column: 2 / -1; font-size: 12px; line-height: 16px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* Generic list rows for custom components */
+.li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 20px; border-top: 1px solid var(--line); align-items: center; }
+.li .sub { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.li .right { font-family: var(--font-mono); font-size: 13px; text-align: right; grid-row: 1 / span 2; grid-column: 2; }
+.panel-fail { padding: 16px 20px 20px; color: var(--text-3); }
+[data-item] { cursor: pointer; }
+
+/* Goals */
+.goal { display: grid; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.goal-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.goal-top b { font-weight: 500; }
+.goal-top .val { font-family: var(--font-mono); font-size: 13px; color: var(--text-2); }
+.goal-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Routines (habit grid) */
+.habit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 20px; border-top: 1px solid var(--line); align-items: center; }
+.habit .name { display: grid; min-width: 0; }
+.habit .name b { font-weight: 500; }
+.habit .name span { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.habit .streak { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); text-align: right; }
+.days { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
+.days i { display: block; aspect-ratio: 1; max-width: 100%; border-radius: 5px; background: var(--well); box-shadow: var(--in-sm); transform-origin: center; }
+.days i.on { background: var(--good); box-shadow: none; }
+.days i.today { outline: 1.5px solid var(--accent); outline-offset: 1px; }
+.days i.off { opacity: 0.35; }
+.days-axis { grid-column: 1 / -1; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+
+/* Practice */
+.practice-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; padding: 0 20px 20px; align-items: start; }
+.practice-grid h3 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+@media (max-width: 900px) { .practice-grid { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 1100px) { .row.wide-left { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row.two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .top h1 { font-size: 24px; line-height: 32px; }
+  .stat .figure { font-size: 26px; line-height: 32px; }
+  .bar-row { grid-template-columns: 104px minmax(0, 1fr) 32px; }
+  .act { grid-template-columns: minmax(0, 1fr) auto; }
+  .act time { grid-column: 1 / -1; }
+  .act .ev { grid-column: 1; }
+  .act .tag { grid-row: 2 / span 2; grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grow { animation: grow 700ms var(--ease) both; }
+  .gbar { transform-box: fill-box; transform-origin: left center; animation: grow 600ms var(--ease) both; }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop 420ms var(--ease) both; }
+  .rise { animation: rise 460ms var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  .settle { animation: settle 320ms var(--ease) both; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms var(--ease) 200ms forwards; }
+  .live::after, .sev-critical::after, .halo { animation: ping 2.4s var(--ease) infinite; }
+  body::before { animation: drift 28s ease-in-out infinite alternate; }
+  .panel::before { animation: spin 12s linear infinite; }
+  .wrap > :nth-child(odd) .panel::before, .wrap > .panel:nth-child(odd)::before { animation-delay: -6s; }
+  .stat:nth-child(2)::before { animation-delay: -3s; } .stat:nth-child(3)::before { animation-delay: -7s; } .stat:nth-child(4)::before { animation-delay: -9s; }
+  .stat.hot::before { animation-duration: 6s; }
+  .stat::after { animation: sheen 8s ease-in-out infinite; }
+  .stat:nth-child(2)::after { animation-delay: 0.6s; } .stat:nth-child(3)::after { animation-delay: 1.2s; } .stat:nth-child(4)::after { animation-delay: 1.8s; }
+  @keyframes spin { to { --angle: 360deg; } }
+  @keyframes sheen { 0%, 62% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes ping { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+  @keyframes drift { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(3%, 2%, 0) rotate(4deg); } 100% { transform: translate3d(-2%, 4%, 0) rotate(-3deg); } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes settle { from { opacity: 0.5; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+</style>
+
+<div class="wrap" id="app">
+  <header class="top" id="top">
+    <div>
+      <h1 id="title">Loading</h1>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+</div>
+
+<!-- One-file mode: build.mjs puts the data, the layout and custom panels inside this file, so it opens with a double-click and needs no website. Leave these as null in the template. -->
+<script id="workos-data" type="application/json">null</script>
+<script id="workos-layout" type="application/json">null</script>
+<!-- WORKOS:COMPONENTS -->
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- constants ----------
+  var DAY = 86400000, REFRESH_MS = 60000, STALE_HOURS = 24;
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var STATUS_COLOR = { on_track: "var(--good)", at_risk: "var(--warn)", late: "var(--bad)", done: "var(--text-3)" };
+  var SEV_LABEL = { critical: "Act now", warning: "Watch", info: "Coming up" };
+  var DEFAULT_LABELS = {
+    item: "item", items: "items", group: "group", groups: "groups", allGroups: "All",
+    keyDate: "Key date", title: "Name", subtitle: "Details", qty: "Qty",
+    groupHealth: "By group", pipeline: "Pipeline by stage", calendar: "Key dates", schedule: "Schedule",
+    attention: "Needs attention", itemTable: "All items", waiting: "Waiting on others", mail: "Messages", activity: "Done by the agent",
+    tasks: "Tasks", agenda: "Agenda", levels: "Levels", goals: "Goals", habits: "Routines", practice: "Practice",
+    status: { on_track: "On track", at_risk: "At risk", late: "Late", done: "Done" }
+  };
+  var DEFAULT_LAYOUT = {
+    title: "Overview",
+    tiles: ["openItems", "onTrackPct", "stepsBehind", "waiting"],
+    sections: ["groupFilter", "tiles", ["attention", "tasks"], ["goals", "habits"], "practice", ["groupHealth", "pipeline"], "calendar", ["schedule", "agenda"], "itemTable", ["waiting", "mail"], "levels", "activity"]
+  };
+
+  var D, LAY, L, TODAY, lastText = "", state = { group: "all", item: null };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var params = new URLSearchParams(location.search);
+  // #example-<name> shows a bundled example; ?data= and ?layout= point at other files
+  var ex = /^#example-([a-z0-9-]+)$/.exec(location.hash || "");
+  var dataSrc = ex ? "examples/" + ex[1] + "/data.json" : params.get("data") || "data.json";
+  var layoutSrc = ex ? "examples/" + ex[1] + "/dashboard.json" : params.get("layout") || "dashboard.json";
+  var compBase = ex ? "examples/" + ex[1] + "/" : "";
+  window.addEventListener("hashchange", function () { location.reload(); });
+
+  // ---------- helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function arr(x) { return Array.isArray(x) ? x : []; }
+  function day(iso) { return iso ? Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) : null; }
+  function isoOf(ms) { return new Date(ms).toISOString().slice(0, 10); }
+  function fmtDay(iso) { return iso ? (+iso.slice(8, 10)) + " " + MONTHS[+iso.slice(5, 7) - 1] : ""; }
+  function fmtDayY(iso) { return !iso ? "" : iso.slice(0, 4) === TODAY.slice(0, 4) ? fmtDay(iso) : fmtDay(iso) + " " + iso.slice(0, 4); }
+  // A date-time shown in the owner's own time zone (data.timezone), whatever offset it was written with
+  function localParts(s) {
+    if (D && D.timezone && /(Z|[+-]\d\d:?\d\d)$/.test(s)) {
+      try {
+        var parts = new Intl.DateTimeFormat("en-CA", { timeZone: D.timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(s));
+        var g = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+        return { date: g("year") + "-" + g("month") + "-" + g("day"), time: g("hour") + ":" + g("minute") };
+      } catch (e) { /* unknown time zone: fall back to the written clock time */ }
+    }
+    return { date: s.slice(0, 10), time: s.slice(11, 16) };
+  }
+  function fmtTime(s) { if (!s) return ""; var p = localParts(s); return fmtDay(p.date) + ", " + p.time; }
+  function diff(a, b) { return Math.round((day(a) - day(b)) / DAY); }
+  function plural(n, w, many) { return n + " " + (n === 1 ? w : (many || w + "s")); }
+  function tag(id) { return id ? '<span class="tag">' + esc(id) + "</span>" : ""; }
+  function head(title, aside) { return '<div class="panel-head"><h2>' + title + "</h2>" + (aside || "") + "</div>"; }
+  function statusLabel(s) { return L.status[s] || s; }
+  function groupName(id) { var g = arr(D.groups).find(function (x) { return x.id === id; }); return g ? g.name : ""; }
+  function itemById(id) { return arr(D.items).find(function (o) { return o.id === id; }); }
+  function multiGroup() { return arr(D.groups).length > 1; }
+  function inScope(itemId) {
+    if (state.group === "all") return true;
+    var o = itemById(itemId);
+    return !!o && o.group === state.group;
+  }
+  function scopedItems() { return arr(D.items).filter(function (o) { return inScope(o.id); }); }
+  function scopedChains() { return arr(D.chains).filter(function (c) { return inScope(c.item); }); }
+  function stepEnd(s) { return s.actual || s.revised || s.planned; }
+  function stepLate(s) { return s.status !== "done" && (diff(s.revised || s.planned, s.planned) > 0 || diff(TODAY, s.planned) > 0); }
+  function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
+  function settle(el) { if (!el) return; el.classList.remove("settle"); void el.offsetWidth; el.classList.add("settle"); }
+  function chartWidth(panelEl, min) { return Math.max(min, Math.round((panelEl.clientWidth || 800) - 40)); }
+  function tween(el, to, suffix) {
+    suffix = suffix || "";
+    var from = parseFloat(el.dataset.v || "0");
+    el.dataset.v = to;
+    if (reduceMotion || from === to) { el.textContent = to + suffix; return; }
+    var t0 = performance.now();
+    (function frame(t) {
+      var p = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    })(t0);
+  }
+
+  // ---------- load and refresh ----------
+  function getText(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function (t) { return t.replace(/^﻿/, ""); }); }
+
+  function check(d) {
+    var problems = [];
+    if (!d || typeof d !== "object") return ["The file is not a JSON object"];
+    if (!Array.isArray(d.items)) problems.push("items is missing");
+    if (!d.updatedAt) problems.push("updatedAt is missing");
+    arr(d.items).forEach(function (o, i) { if (!o.id) problems.push("items[" + i + "] has no id"); if (o.status && !STATUS_COLOR[o.status]) problems.push(o.id + " has an unknown status \"" + o.status + "\""); });
+    return problems;
+  }
+
+  function inlineText(id) {
+    var el = document.getElementById(id);
+    var t = el ? el.textContent.trim() : "";
+    return t && t !== "null" ? t : null;
+  }
+  var INLINE_DATA = ex ? null : inlineText("workos-data");
+  var INLINE_LAYOUT = ex ? null : inlineText("workos-layout");
+  var SNAPSHOT = INLINE_DATA != null;
+  if (SNAPSHOT) dataSrc = "this file";
+
+  Promise.all([
+    SNAPSHOT ? Promise.resolve(INLINE_DATA) : getText(dataSrc),
+    INLINE_LAYOUT != null ? Promise.resolve(INLINE_LAYOUT) : SNAPSHOT ? Promise.resolve(null) : getText(layoutSrc).catch(function () { return null; })
+  ])
+    .then(function (res) {
+      var d = JSON.parse(res[0]);
+      var problems = check(d);
+      if (problems.length && !Array.isArray(d.items)) throw new Error(problems.join("; "));
+      var lay = null;
+      try { lay = res[1] ? JSON.parse(res[1]) : null; } catch (e) { lay = null; }
+      setLayout(lay);
+      D = d; lastText = res[0];
+      TODAY = localParts(d.updatedAt || new Date().toISOString()).date;
+      return loadComponents(arr(LAY.components)).then(function () { build(); if (!SNAPSHOT) setInterval(refresh, REFRESH_MS); });
+    })
+    .catch(function (err) {
+      $("title").textContent = "Dashboard";
+      var p = document.createElement("section");
+      p.className = "panel";
+      p.innerHTML = '<div class="error">Couldn’t load <span class="mono">' + esc(dataSrc) + "</span>: " + esc(err.message) + ". Check that the file sits next to this page and is valid JSON.</div>";
+      $("app").appendChild(p);
+    });
+
+  function setLayout(lay) {
+    LAY = Object.assign({}, DEFAULT_LAYOUT, lay || {});
+    L = Object.assign({}, DEFAULT_LABELS, (lay && lay.labels) || {});
+    L.status = Object.assign({}, DEFAULT_LABELS.status, (lay && lay.labels && lay.labels.status) || {});
+  }
+
+  function refresh() {
+    getText(dataSrc).then(function (text) {
+      if (text === lastText) { renderMeta(); return; }
+      var d = JSON.parse(text);
+      var problems = check(d);
+      if (!Array.isArray(d.items)) throw new Error(problems.join("; "));
+      D = d; lastText = text;
+      TODAY = localParts(d.updatedAt || new Date().toISOString()).date;
+      build();
+    }).catch(function (err) {
+      renderMeta("Couldn’t refresh (" + err.message + "). Showing the last good data");
+    });
+  }
+
+  // ---------- components ----------
+  // Each component: has() decides if it appears; render(el) fills it.
+  var C = {
+    groupFilter: { tag: "nav", cls: "filter", has: multiGroup, render: renderFilter },
+    tiles: { tag: "section", cls: "stats", has: function () { return true; }, render: renderTiles },
+    groupHealth: { has: multiGroup, render: renderGroupHealth },
+    pipeline: { has: function () { return arr(D.stages).length > 0 && arr(D.items).length > 0; }, render: renderPipeline },
+    calendar: { has: function () { return arr(D.items).some(function (o) { return o.keyDate; }); }, render: renderCalendar },
+    schedule: { has: function () { return arr(D.chains).length > 0; }, render: renderSchedule },
+    attention: { has: function () { return Array.isArray(D.attention); }, render: renderAttention },
+    itemTable: { has: function () { return arr(D.items).length > 0; }, render: renderItems },
+    waiting: { has: function () { return arr(D.waiting).length > 0; }, render: renderWaiting },
+    mail: { has: function () { return !!D.mail; }, render: renderMail },
+    activity: { has: function () { return Array.isArray(D.activity); }, render: renderActivity },
+    tasks: { has: function () { return !!D.tasks; }, render: renderTasks },
+    agenda: { has: function () { return arr(D.agenda).length > 0; }, render: renderAgenda },
+    levels: { has: function () { return arr(D.levels).length > 0; }, render: renderLevels },
+    goals: { has: function () { return arr(D.goals).length > 0; }, render: renderGoals },
+    habits: { has: function () { return arr(D.habits).length > 0; }, render: renderHabits },
+    practice: { has: function () { return !!(D.practice && (arr(D.practice.sessions).length || arr(D.practice.topics).length)); }, render: renderPractice }
+  };
+  var built = [];
+
+  // ---------- custom components (the kit) ----------
+  // Agents add components/<name>.js that calls WorkOS.register(name, { title, has, render }).
+  // render(k) returns HTML built only from k.h helpers, so every panel keeps the locked design.
+  var CUSTOM = {}, LOAD_ERRORS = [];
+  var FORBIDDEN = [/https?:\/\//i, /\bfetch\s*\(/, /XMLHttpRequest/, /\beval\s*\(/, /new\s+Function/, /document\.cookie/,
+    /localStorage|sessionStorage|indexedDB/, /window\.open/, /<script/i, /\bimport\s*\(/, /#[0-9a-fA-F]{6}\b/, /\brgba?\(|\bhsla?\(/,
+    /font-family/i, /!important/, /style\s*=\s*["'][^"']*(color|background|font)/i];
+  function tone(t) { return { good: 1, warn: 1, bad: 1, accent: 1, muted: 1 }[t] ? t : "muted"; }
+
+  function loadComponents(paths) {
+    return paths.reduce(function (p, path) {
+      return p.then(function () {
+        if (!/^components\/[\w-]+\.js$/.test(path)) { LOAD_ERRORS.push(path + ": must be components/<name>.js"); return; }
+        var embedded = Array.prototype.slice.call(document.querySelectorAll("script.workos-component")).find(function (s) { return s.getAttribute("data-path") === path; });
+        return (embedded ? Promise.resolve(embedded.textContent) : getText(compBase + path)).then(function (src) {
+          var bad = FORBIDDEN.filter(function (re) { return re.test(src); });
+          if (bad.length) { LOAD_ERRORS.push(path + " uses something not allowed: " + bad.map(String).join(", ")); return; }
+          var s = document.createElement("script");
+          s.textContent = "try {\n" + src + "\n} catch (e) { console.error('" + path + "', e); }\n//# sourceURL=" + path;
+          document.head.appendChild(s);
+        }).catch(function (e) { LOAD_ERRORS.push(path + ": " + e.message); });
+      });
+    }, Promise.resolve());
+  }
+
+  function api(k) {
+    return { name: k, data: (D.custom || {})[k], all: D, items: scopedItems(), labels: L, layout: LAY, today: TODAY, group: state.group, inScope: inScope, h: H };
+  }
+  function comp(k) {
+    if (C[k]) return C[k];
+    var def = CUSTOM[k];
+    if (!def) return null;
+    return {
+      has: function () { try { return def.has ? !!def.has(api(k)) : !!(D.custom && D.custom[k]); } catch (e) { return true; } },
+      render: function (el) {
+        try { var out = def.render(api(k)); el.innerHTML = typeof out === "string" ? out : ""; }
+        catch (e) { el.innerHTML = head(esc(def.title || k)) + '<div class="panel-fail">This panel could not be drawn (' + esc(e.message) + "). The rest of the dashboard is fine.</div>"; }
+      }
+    };
+  }
+
+  function fmtValue(v, f) {
+    if (v == null || v === "") return "";
+    var n = Number(v);
+    if (f === "money") return (LAY.currency || "") + (Math.abs(n) >= 1e5 && LAY.compactMoney !== false ? compact(n) : Math.round(n).toLocaleString("en-US"));
+    if (f === "percent") return Math.round(n) + "%";
+    if (f === "date") return fmtDayY(String(v));
+    if (f === "days") return plural(Math.round(n), "day");
+    if (f === "text" || isNaN(n)) return String(v);
+    return (Math.round(n * 10) / 10).toLocaleString("en-US");
+  }
+  function compact(n) {
+    if (/৳|₹|BDT|INR|Tk/i.test(LAY.currency || "")) {
+      if (Math.abs(n) >= 1e7) return +(n / 1e7).toFixed(2) + " crore";
+      return +(n / 1e5).toFixed(2) + " lakh";
+    }
+    if (Math.abs(n) >= 1e6) return +(n / 1e6).toFixed(1) + "M";
+    return Math.round(n / 1e3) + "K";
+  }
+  function weekday(d) { return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(day(d)).getUTCDay()]; }
+
+  // The helpers custom components build with
+  var H = {
+    esc: esc, tag: tag, day: fmtDay, plural: plural,
+    fmt: function (v, f) { return fmtValue(v, f); },
+    head: function (title, aside) { return head(esc(title), aside != null && aside !== "" ? '<span class="aside">' + esc(aside) + "</span>" : ""); },
+    body: function (html) { return '<div class="panel-body">' + html + "</div>"; },
+    empty: function (text) { return '<div class="empty">' + esc(text) + "</div>"; },
+    chip: function (text, t) { return '<span class="chip' + ({ good: " good", warn: " warn", bad: " bad" }[t] || "") + '">' + esc(text) + "</span>"; },
+    wells: function (list) {
+      return '<div class="mail-nums">' + list.map(function (w) { return '<div><b class="' + (w.tone ? "t-" + tone(w.tone) : "") + '">' + esc(w.value) + "</b><span>" + esc(w.label) + "</span></div>"; }).join("") + "</div>";
+    },
+    bars: function (rows, o) {
+      o = o || {};
+      var max = o.max || Math.max.apply(null, rows.map(function (r) { return Math.max(r.value || 0, r.target || 0); }).concat([1]));
+      return '<div class="bars">' + rows.map(function (r, i) {
+        return '<div class="lv"' + (r.item ? ' data-item="' + esc(r.item) + '" tabindex="0"' : "") + '><div class="name"><b>' + esc(r.label) + "</b>" + (r.sub ? "<span>" + esc(r.sub) + "</span>" : "") + "</div>" +
+          '<div class="track rel"><i class="fill grow tone-' + tone(r.tone || "accent") + '" style="width:' + Math.min(100, (r.value || 0) / max * 100) + "%;animation-delay:" + i * 50 + 'ms"></i>' +
+          (r.target ? '<span class="target-mark" style="left:' + Math.min(100, r.target / max * 100) + '%"></span>' : "") + "</div>" +
+          '<div class="val">' + esc(r.right != null ? r.right : fmtValue(r.value, o.format)) + "</div></div>";
+      }).join("") + "</div>";
+    },
+    progress: function (value, target, o) {
+      o = o || {};
+      var pct = target ? Math.min(100, value / target * 100) : 0;
+      var t = o.tone || (pct >= 100 ? "good" : o.expectedPct != null && pct < o.expectedPct ? "warn" : "accent");
+      return '<div class="prog"><div class="prog-top"><b>' + esc(fmtValue(value, o.format)) + "</b><span>" + esc((o.label || "") + (target ? " of " + fmtValue(target, o.format) : "")) + "</span></div>" +
+        '<div class="track rel big"><i class="fill grow tone-' + tone(t) + '" style="width:' + pct + '%"></i>' +
+        (o.expectedPct != null ? '<span class="target-mark" style="left:' + o.expectedPct + '%" title="Where you should be today"></span>' : "") + "</div></div>";
+    },
+    list: function (rows) {
+      return rows.map(function (r, i) {
+        return '<div class="li rise" style="--i:' + i + '"' + (r.item ? ' data-item="' + esc(r.item) + '" tabindex="0"' : "") + "><div>" + esc(r.title) + (r.item ? " " + tag(r.item) : "") + "</div>" +
+          (r.right != null ? '<div class="right' + (r.tone ? " t-" + tone(r.tone) : "") + '">' + esc(r.right) + "</div>" : "") + (r.sub ? '<div class="sub">' + esc(r.sub) + "</div>" : "") + "</div>";
+      }).join("");
+    },
+    table: function (cols, rows) {
+      var num = function (c) { return /money|number|percent|days/.test(c.format || ""); };
+      return '<div class="scroll-x"><table style="min-width:0"><thead><tr>' + cols.map(function (c) { return "<th" + (num(c) ? ' class="r"' : "") + ">" + esc(c.label) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        rows.map(function (r, i) {
+          return '<tr class="rise" style="--i:' + i + '"' + (r.item ? ' data-item="' + esc(r.item) + '" tabindex="0"' : "") + ">" + cols.map(function (c) {
+            var v = r[c.field];
+            return "<td" + (num(c) ? ' class="r num"' : "") + ">" + (c.format === "tag" ? tag(v) : esc(fmtValue(v, c.format))) + "</td>";
+          }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div>";
+    },
+    line: function (points, o) {
+      o = o || {};
+      var pts = points.slice().sort(function (a, b) { return day(a.date) - day(b.date); });
+      if (!pts.length) return "";
+      var run = 0;
+      var ys = pts.map(function (p) { run = o.cumulative ? run + (+p.value || 0) : (+p.value || 0); return run; });
+      var W = 600, Hh = o.height || 180, l = 8, r = 8, t = 20, b = 24;
+      var x0 = day(o.from || pts[0].date), x1 = day(o.to || pts[pts.length - 1].date);
+      if (x1 === x0) x1 = x0 + DAY;
+      var ymax = Math.max.apply(null, ys.concat([o.target || 0, 1])) * 1.08;
+      var X = function (d) { return l + (day(d) - x0) / (x1 - x0) * (W - l - r); }, Y = function (v) { return t + (1 - v / ymax) * (Hh - t - b); };
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + X(p.date).toFixed(1) + " " + Y(ys[i]).toFixed(1); }).join(" ");
+      var area = d + " L" + X(pts[pts.length - 1].date).toFixed(1) + " " + Y(0) + " L" + X(pts[0].date).toFixed(1) + " " + Y(0) + " Z";
+      var lx = X(pts[pts.length - 1].date), ly = Y(ys[ys.length - 1]);
+      var s = '<svg class="line-chart" viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="' + esc(o.label || "Trend") + '">';
+      [0.25, 0.5, 0.75].forEach(function (g) { s += '<line class="gridl" x1="' + l + '" x2="' + (W - r) + '" y1="' + (t + g * (Hh - t - b)) + '" y2="' + (t + g * (Hh - t - b)) + '"/>'; });
+      s += '<line class="gridl" x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+      if (o.target) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '" stroke="var(--text-2)" stroke-dasharray="4 4"/><text class="ax" x="' + (W - r) + '" y="' + (Y(o.target) - 6) + '" text-anchor="end">Target ' + esc(fmtValue(o.target, o.format)) + "</text>";
+      s += '<path d="' + area + '" fill="var(--accent)" fill-opacity="0.12"/><path class="draw" pathLength="1" d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>';
+      s += '<circle class="halo" cx="' + lx + '" cy="' + ly + '" r="5" fill="var(--accent)" opacity="0.5"/><circle cx="' + lx + '" cy="' + ly + '" r="5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>';
+      s += '<text class="ax" x="' + l + '" y="' + (Hh - 6) + '">' + fmtDay(isoOf(x0)) + '</text><text class="ax" x="' + (W - r) + '" y="' + (Hh - 6) + '" text-anchor="end">' + fmtDay(isoOf(x1)) + "</text>";
+      return s + "</svg>";
+    }
+  };
+  window.WorkOS = { version: 1, register: function (name, def) { if (name && def && typeof def.render === "function") CUSTOM[name] = def; }, h: H };
+
+  function build() {
+    var app = $("app");
+    Array.prototype.slice.call(app.children).forEach(function (n) { if (n.id !== "top") n.remove(); });
+    built = [];
+    arr(LAY.sections).forEach(function (sec) {
+      var keys = (Array.isArray(sec) ? sec : [sec]).filter(function (k) { var c = comp(k); return c && c.has(); });
+      if (!keys.length) return;
+      var host = app;
+      if (keys.length > 1) {
+        host = document.createElement("div");
+        host.className = "row " + (keys.indexOf("schedule") >= 0 ? "wide-left" : "two");
+        app.appendChild(host);
+      }
+      keys.forEach(function (k) {
+        var el = document.createElement(comp(k).tag || "section");
+        el.className = comp(k).cls || "panel";
+        el.id = "c-" + k;
+        if (k === "groupFilter") el.setAttribute("aria-label", L.group);
+        host.appendChild(el);
+        built.push(k);
+      });
+    });
+    var foot = document.createElement("footer");
+    foot.className = "foot-note";
+    foot.innerHTML = "<span>Kept current by your agent. Message the agent to change anything</span><span class=\"mono\">" + esc(dataSrc) + " · schema " + esc(D.schema || "?") + "</span>";
+    app.appendChild(foot);
+    if (state.group !== "all" && !arr(D.groups).some(function (g) { return g.id === state.group; })) state.group = "all";
+    renderAll(true);
+  }
+
+  function renderAll(first) {
+    $("title").textContent = state.group === "all" ? (LAY.title || "Overview") : groupName(state.group);
+    $("who").textContent = D.workspace || "";
+    renderMeta();
+    var chains = scopedChains();
+    if (!state.item || !chains.some(function (c) { return c.item === state.item; })) state.item = defaultChainItem(chains);
+    built.forEach(function (k) {
+      var el = $("c-" + k);
+      comp(k).render(el);
+      if (!first && k !== "groupFilter" && k !== "groupHealth") settle(el);
+    });
+  }
+
+  function renderMeta(errorText) {
+    var at = D.updatedAt ? Date.parse(D.updatedAt) : NaN;
+    var hours = isNaN(at) ? 0 : (Date.now() - at) / 3600000;
+    var stale = hours > STALE_HOURS;
+    var h = '<span class="live' + (stale ? " stale" : "") + '" aria-hidden="true"></span>Updated ' + esc(fmtTime(D.updatedAt)) + (D.updatedBy ? " by " + esc(D.updatedBy) : "");
+    if (stale) h += ' <span class="chip warn">Not updated for ' + plural(Math.floor(hours / 24), "day") + "</span>";
+    if (errorText) h += ' <span class="chip bad">' + esc(errorText) + "</span>";
+    if (LOAD_ERRORS.length) h += ' <span class="chip warn" title="' + esc(LOAD_ERRORS.join("\n")) + '">' + plural(LOAD_ERRORS.length, "custom panel") + " not loaded</span>";
+    if (SNAPSHOT) h += ' <span class="chip" title="This file holds the data from the time shown. Open the newest file for the latest.">Saved copy</span>';
+    if (D.sample) h += ' <span class="chip mono">Sample data</span>';
+    $("meta").innerHTML = h;
+  }
+
+  function defaultChainItem(chains) {
+    var att = arr(D.attention).filter(function (a) { return inScope(a.item); });
+    for (var i = 0; i < att.length; i++) if (chains.some(function (c) { return c.item === att[i].item; })) return att[i].item;
+    return chains.length ? chains[0].item : null;
+  }
+
+  function setGroup(id) {
+    state.group = state.group === id ? "all" : id;
+    renderAll(false);
+  }
+
+  function showSchedule(itemId, scroll) {
+    if (!$("c-schedule")) return;
+    var c = arr(D.chains).find(function (x) { return x.item === itemId; });
+    if (!c) return;
+    var o = itemById(itemId);
+    state.item = itemId;
+    if (o && state.group !== "all" && o.group !== state.group) { state.group = "all"; renderAll(false); }
+    else { renderSchedule($("c-schedule")); settle($("c-schedule")); }
+    if (scroll) $("c-schedule").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-group]");
+    if (g) { setGroup(g.getAttribute("data-group")); return; }
+    var o = e.target.closest("[data-item]");
+    if (o) showSchedule(o.getAttribute("data-item"), true);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var el = e.target.closest("[data-item],[data-group]");
+    if (el && el.tagName !== "BUTTON") { e.preventDefault(); el.click(); }
+  });
+  var lastW = window.innerWidth, rt;
+  window.addEventListener("resize", function () {
+    if (!D || Math.abs(window.innerWidth - lastW) < 40) return;
+    lastW = window.innerWidth;
+    clearTimeout(rt);
+    rt = setTimeout(function () { ["calendar", "schedule"].forEach(function (k) { if ($("c-" + k)) C[k].render($("c-" + k)); }); renderFilter($("c-groupFilter")); }, 150);
+  });
+
+  // ---------- group filter ----------
+  function renderFilter(nav) {
+    if (!nav) return;
+    if (!nav.querySelector(".pill")) {
+      var open = function (gid) { return arr(D.items).filter(function (o) { return o.status !== "done" && (gid === "all" || o.group === gid); }).length; };
+      var h = '<span class="pill" aria-hidden="true"></span><button type="button" data-group="all">' + esc(L.allGroups) + ' <span class="n">' + open("all") + "</span></button>";
+      arr(D.groups).forEach(function (g) { h += '<button type="button" data-group="' + esc(g.id) + '">' + esc(g.name) + ' <span class="n">' + open(g.id) + "</span></button>"; });
+      nav.innerHTML = h;
+    }
+    var active;
+    nav.querySelectorAll("button").forEach(function (b) {
+      var on = b.getAttribute("data-group") === state.group;
+      b.setAttribute("aria-pressed", on);
+      if (on) active = b;
+    });
+    var pill = nav.querySelector(".pill");
+    if (active) { pill.style.width = active.offsetWidth + "px"; pill.style.transform = "translateX(" + active.offsetLeft + "px)"; }
+  }
+
+  // ---------- tiles ----------
+  var TILES = {
+    openItems: function () {
+      var open = scopedItems().filter(function (o) { return o.status !== "done"; });
+      var groups = uniq(open.map(function (o) { return o.group; })).filter(Boolean).length;
+      return { label: "Open " + L.items, value: open.length, sub: state.group === "all" && multiGroup() ? "<span>across " + plural(groups, L.group, L.groups) + "</span>" : "<span>" + scopedItems().filter(function (o) { return o.status === "done"; }).length + " " + esc(statusLabel("done").toLowerCase()) + "</span>" };
+    },
+    onTrackPct: function () {
+      var open = scopedItems().filter(function (o) { return o.status !== "done"; });
+      var ok = open.filter(function (o) { return o.status === "on_track"; }).length;
+      var risk = open.filter(function (o) { return o.status === "at_risk"; }).length;
+      var late = open.filter(function (o) { return o.status === "late"; }).length;
+      if (!open.length) return { label: statusLabel("on_track"), text: "–", sub: "<span>Nothing open yet</span>" };
+      var pct = Math.round(ok / open.length * 100);
+      return { label: statusLabel("on_track"), value: pct, suffix: "%", ring: pct, cls: pct < 60 ? "t-bad" : pct < 80 ? "t-warn" : "", sub: '<span><b class="t-warn">' + risk + "</b> " + esc(statusLabel("at_risk").toLowerCase()) + '</span><span><b class="t-bad">' + late + "</b> " + esc(statusLabel("late").toLowerCase()) + "</span>" };
+    },
+    stepsBehind: function () {
+      var n = 0, items = {};
+      scopedChains().forEach(function (c) { c.steps.forEach(function (s) { if (stepLate(s)) { n++; items[c.item] = 1; } }); });
+      return { label: "Steps behind plan", value: n, cls: n ? "t-bad" : "", hot: n > 0, sub: "<span>across " + plural(Object.keys(items).length, L.item, L.items) + "</span>" };
+    },
+    waiting: function () {
+      var w = arr(D.waiting).filter(function (x) { return x.status === "waiting" && inScope(x.item); });
+      var oldest = w.reduce(function (m, x) { return Math.max(m, diff(TODAY, x.since)); }, 0);
+      return { label: L.waiting, value: w.length, sub: w.length ? "<span>oldest <b" + (oldest >= 7 ? ' class="t-warn"' : "") + ">" + plural(oldest, "day") + "</b></span>" : "<span>Nothing out</span>" };
+    },
+    needsReply: function () {
+      var m = arr(D.mail && D.mail.needsReply).filter(function (x) { return !x.item || inScope(x.item); });
+      var old = m.filter(function (x) { return diff(TODAY, x.received) >= 2; }).length;
+      return { label: "Mails needing a reply", value: m.length, cls: old ? "t-warn" : "", sub: "<span><b>" + old + "</b> older than 2 days</span>" };
+    },
+    unread: function () {
+      var m = D.mail || {};
+      return { label: "Unread mail", value: m.unread || 0, sub: "<span><b>" + (m.important || 0) + "</b> important</span>" };
+    },
+    nextKeyDate: function () {
+      var n = scopedItems().filter(function (o) { return o.keyDate && o.status !== "done" && diff(o.keyDate, TODAY) >= 0; }).sort(function (a, b) { return day(a.keyDate) - day(b.keyDate); })[0];
+      return { label: "Next " + L.keyDate.toLowerCase(), text: n ? fmtDay(n.keyDate) : "None", sub: n ? "<span>" + esc(n.title) + ", in " + plural(diff(n.keyDate, TODAY), "day") + "</span>" : "" };
+    },
+    doneItems: function () {
+      return { label: statusLabel("done"), value: scopedItems().filter(function (o) { return o.status === "done"; }).length, sub: "" };
+    }
+  };
+
+  function renderTiles(el) {
+    var keys = arr(LAY.tiles).filter(function (k) { return (k && typeof k === "object") || TILES[k]; }).slice(0, 4);
+    el.style.setProperty("--tiles", Math.max(1, keys.length));
+    if (el.children.length !== keys.length) {
+      el.innerHTML = keys.map(function (k, i) { return '<div class="panel stat"><div class="label" id="tl' + i + '"></div><div class="figure" id="tf' + i + '">0</div><div class="sub" id="ts' + i + '"></div></div>'; }).join("");
+    }
+    keys.forEach(function (k, i) {
+      var t = typeof k === "object" ? metricTile(k) : TILES[k](), card = $("tf" + i).parentNode;
+      $("tl" + i).textContent = t.label;
+      if (t.text != null) { $("tf" + i).textContent = t.text; } else { tween($("tf" + i), t.value, t.suffix); }
+      $("tf" + i).className = "figure" + (t.cls ? " " + t.cls : "");
+      $("ts" + i).innerHTML = t.sub || "";
+      card.classList.toggle("hot", !!t.hot);
+      var ring = card.querySelector(".ring");
+      if (t.ring != null) {
+        if (!ring) { card.insertAdjacentHTML("beforeend", '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg>'); ring = card.querySelector(".ring"); }
+        var fg = ring.querySelector(".fg");
+        fg.style.stroke = t.ring < 60 ? "var(--bad)" : t.ring < 80 ? "var(--warn)" : "var(--good)";
+        requestAnimationFrame(function () { requestAnimationFrame(function () { fg.style.strokeDashoffset = 163.4 * (1 - t.ring / 100); }); });
+      } else if (ring) { ring.remove(); }
+    });
+  }
+
+  // ---------- stacked status bars ----------
+  function statusStack(list, max) {
+    var counts = {};
+    list.forEach(function (o) { counts[o.status] = (counts[o.status] || 0) + 1; });
+    var segs = ["late", "at_risk", "on_track", "done"].filter(function (k) { return counts[k]; }).map(function (k) {
+      return '<i class="s-' + k + '" style="flex:' + counts[k] + '" title="' + counts[k] + " " + esc(statusLabel(k).toLowerCase()) + '"></i>';
+    }).join("");
+    return '<div class="track"><div class="stack grow" style="width:' + (max ? list.length / max * 100 : 0) + '%">' + segs + "</div></div>";
+  }
+  function statusLegend(style) {
+    return '<div class="legend"' + (style ? ' style="' + style + '"' : "") + "><span><i class=\"s-on_track\"></i>" + esc(statusLabel("on_track")) + '</span><span><i class="s-at_risk"></i>' + esc(statusLabel("at_risk")) + '</span><span><i class="s-late"></i>' + esc(statusLabel("late")) + "</span></div>";
+  }
+
+  function renderGroupHealth(el) {
+    var gs = arr(D.groups);
+    var open = function (g) { return arr(D.items).filter(function (o) { return o.group === g.id && o.status !== "done"; }); };
+    var max = Math.max.apply(null, gs.map(function (g) { return open(g).length; }).concat([1]));
+    var h = head(esc(L.groupHealth), statusLegend()) + '<div class="panel-body bars">';
+    gs.forEach(function (g) {
+      var list = open(g), dim = state.group !== "all" && state.group !== g.id;
+      h += '<div class="bar-row click' + (dim ? " dim" : "") + '" data-group="' + esc(g.id) + '" role="button" tabindex="0" aria-label="Show ' + esc(g.name) + '">' +
+        '<div class="name"><b>' + esc(g.name) + "</b><span>" + esc(g.sub || "") + "</span></div>" + statusStack(list, max) + '<div class="count">' + list.length + "</div></div>";
+    });
+    el.innerHTML = h + "</div>";
+  }
+
+  function renderPipeline(el) {
+    var items = scopedItems(), stages = arr(D.stages);
+    var per = stages.map(function (s) { return items.filter(function (o) { return o.stage === s; }); });
+    var max = Math.max.apply(null, per.map(function (l) { return l.length; }).concat([1]));
+    var h = head(esc(L.pipeline), '<span class="aside">' + plural(items.length, L.item, L.items) + "</span>") + '<div class="panel-body bars pipe">';
+    stages.forEach(function (s, i) { h += '<div class="bar-row"><div class="name"><b>' + esc(s) + "</b></div>" + statusStack(per[i], max) + '<div class="count">' + per[i].length + "</div></div>"; });
+    el.innerHTML = h + "</div>";
+  }
+
+  // ---------- calendar ----------
+  function liveDot(x, y) {
+    return '<circle class="halo" cx="' + x + '" cy="' + y + '" r="4" fill="var(--accent)" opacity="0.5"/><circle cx="' + x + '" cy="' + y + '" r="4" fill="var(--accent)" stroke="#fff" stroke-width="1.5"/>';
+  }
+
+  function renderCalendar(el) {
+    var items = scopedItems().filter(function (o) { return o.keyDate; });
+    var byGroup = state.group === "all" && multiGroup();
+    var lanes = byGroup
+      ? arr(D.groups).map(function (g) { return { label: g.name, sub: g.sub, items: items.filter(function (o) { return o.group === g.id; }) }; })
+      : uniq(items.map(function (o) { return o.title; })).map(function (t) { return { label: t, sub: "", items: items.filter(function (o) { return o.title === t; }) }; });
+    var lo = day(TODAY) - 21 * DAY, hi = day(TODAY) + 98 * DAY;
+    items.forEach(function (o) { hi = Math.max(hi, day(o.keyDate) + 7 * DAY); lo = Math.min(lo, day(o.keyDate) - 7 * DAY); });
+    var W = chartWidth(el, 640), Lw = 140, R = 16, y0 = 28, laneH = byGroup ? 52 : 44, H = y0 + lanes.length * laneH + 28;
+    function X(ms) { return Lw + (ms - lo) / (hi - lo) * (W - Lw - R); }
+    var s = '<svg class="cal" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(L.keyDate) + ' dates">';
+    for (var m = Date.UTC(new Date(lo).getUTCFullYear(), new Date(lo).getUTCMonth() + 1, 1); m <= hi; m = Date.UTC(new Date(m).getUTCFullYear(), new Date(m).getUTCMonth() + 1, 1)) {
+      var x = X(m), dt = new Date(m);
+      s += '<line class="gridl" x1="' + x + '" x2="' + x + '" y1="' + (y0 - 6) + '" y2="' + (y0 + lanes.length * laneH) + '"/>';
+      s += '<text class="ax" x="' + (x + 4) + '" y="' + (y0 - 12) + '">' + MONTHS[dt.getUTCMonth()] + (dt.getUTCMonth() === 0 ? " " + dt.getUTCFullYear() : "") + "</text>";
+    }
+    lanes.forEach(function (ln, i) {
+      var ly = y0 + i * laneH, cy = ly + laneH / 2 + (byGroup ? 4 : 2);
+      s += '<line class="gridl" x1="0" x2="' + W + '" y1="' + (ly + laneH) + '" y2="' + (ly + laneH) + '"/>';
+      s += '<text class="lane-label" x="0" y="' + (cy + (ln.sub ? -2 : 4)) + '">' + esc(ln.label) + "</text>";
+      if (ln.sub) s += '<text class="lane-sub" x="0" y="' + (cy + 13) + '">' + esc(ln.sub) + "</text>";
+      s += '<line x1="' + Lw + '" x2="' + (W - R) + '" y1="' + cy + '" y2="' + cy + '" stroke="var(--line-strong)" stroke-dasharray="2 4"/>';
+      var lastX = -99, up = true;
+      ln.items.slice().sort(function (a, b) { return day(a.keyDate) - day(b.keyDate); }).forEach(function (o, k) {
+        var dx = X(day(o.keyDate)), done = o.status === "done", c = STATUS_COLOR[o.status] || "var(--text-3)";
+        up = dx - lastX < 64 ? !up : true; lastX = dx;
+        if (o.status === "late" || o.status === "at_risk") s += '<circle class="halo" style="animation-delay:' + (k * 300) + 'ms" cx="' + dx + '" cy="' + cy + '" r="7" fill="' + c + '" opacity="0.5"/>';
+        s += '<g class="dot pop" style="animation-delay:' + (i * 60 + k * 40) + 'ms" data-item="' + esc(o.id) + '" tabindex="0" role="button" aria-label="' + esc(o.id + ", " + o.title + ", " + L.keyDate + " " + fmtDay(o.keyDate) + ", " + statusLabel(o.status)) + '">' +
+          "<title>" + esc(o.id + " · " + o.title + (o.subtitle ? " · " + o.subtitle : "") + " · " + fmtDayY(o.keyDate)) + "</title>" +
+          '<circle cx="' + dx + '" cy="' + cy + '" r="7" fill="' + (done ? "var(--surface)" : c) + '" stroke="' + (done ? "var(--text-3)" : "var(--surface)") + '" stroke-width="2"/></g>';
+        s += '<text class="dot-label" x="' + dx + '" y="' + (up ? cy - 13 : cy + 21) + '" text-anchor="middle">' + esc(byGroup ? o.title : o.id) + "</text>";
+      });
+    });
+    var tx = X(day(TODAY));
+    s += '<line class="draw" pathLength="1" x1="' + tx + '" x2="' + tx + '" y1="' + (y0 - 6) + '" y2="' + (y0 + lanes.length * laneH + 4) + '" stroke="var(--accent)" stroke-width="1.5"/>' + liveDot(tx, y0 - 6);
+    s += '<text class="mark-label" x="' + tx + '" y="' + (H - 6) + '" text-anchor="middle" fill="var(--accent)">Today</text></svg>';
+    var next = items.filter(function (o) { return o.status !== "done" && diff(o.keyDate, TODAY) >= 0; }).sort(function (a, b) { return day(a.keyDate) - day(b.keyDate); })[0];
+    var aside = next ? '<span class="chip">Next ' + fmtDay(next.keyDate) + " · " + esc(next.title) + " · in " + plural(diff(next.keyDate, TODAY), "day") + "</span>" : "";
+    el.innerHTML = head(esc(L.calendar), aside) + '<div class="panel-body"><div class="scroll-x">' + s + "</div>" + statusLegend("margin-top:12px") + "</div>";
+  }
+
+  // ---------- schedule ----------
+  function ganttDefs() {
+    var move = reduceMotion ? "" : '<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="8 0" dur="0.9s" repeatCount="indefinite"/>';
+    var stripes = function (id, color) {
+      return '<pattern id="' + id + '" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="' + color + '" fill-opacity="0.16"/>' +
+        '<path d="M-2 2 L2 -2 M0 8 L8 0 M6 10 L10 6" stroke="' + color + '" stroke-width="2.4" stroke-opacity="0.7"/>' + move + "</pattern>";
+    };
+    var sheen = '<linearGradient id="g-sheen" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
+      (reduceMotion ? "" : '<animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="2.2s" repeatCount="indefinite"/>') + "</linearGradient>";
+    return "<defs>" + stripes("g-warn", "#c7700f") + stripes("g-bad", "#d23c3c") + sheen + "</defs>";
+  }
+
+  function renderSchedule(el) {
+    var chains = scopedChains();
+    if (!chains.length) { el.innerHTML = head(esc(L.schedule)) + '<div class="empty">No schedules here yet</div>'; return; }
+    var c = chains.find(function (x) { return x.item === state.item; }) || chains[0];
+    var o = itemById(c.item) || {};
+    var opts = chains.map(function (x) { var oo = itemById(x.item) || {}; return '<option value="' + esc(x.item) + '"' + (x.item === c.item ? " selected" : "") + ">" + esc(x.item + " · " + (oo.title || "") + " · " + x.process) + "</option>"; }).join("");
+    var pick = '<label class="pick"><span class="sr">' + esc(L.item) + '</span><select id="itemPick">' + opts + "</select></label>";
+    var steps = c.steps, last = steps[steps.length - 1], lands = stepEnd(last);
+    var over = c.deadline ? diff(lands, c.deadline.date) : 0, chips = "";
+    if (c.deadline) {
+      chips += over > 0 ? '<span class="chip bad">' + plural(over, "day") + " late</span>" : '<span class="chip good">' + (over === 0 ? "On time" : plural(-over, "day") + " to spare") + "</span>";
+      chips += '<span class="chip">' + esc(last.step) + " lands " + fmtDay(lands) + '</span><span class="chip">' + esc(c.deadline.label) + " " + fmtDay(c.deadline.date) + "</span>";
+    }
+    if (o.group && multiGroup()) chips += '<span class="chip">' + esc(groupName(o.group)) + "</span>";
+
+    var dates = [day(TODAY)];
+    steps.forEach(function (s) { [s.start, s.revisedStart, s.planned, s.revised, s.actual].forEach(function (d) { if (d) dates.push(day(d)); }); });
+    if (c.deadline) dates.push(day(c.deadline.date));
+    if (c.gate) dates.push(day(c.gate.date));
+    var lo = Math.min.apply(null, dates) - 2 * DAY, hi = Math.max.apply(null, dates) + 3 * DAY;
+    var W = chartWidth(el, 680), Lw = 168, R = 56, y0 = 34, rowH = 40, H = y0 + steps.length * rowH + 30;
+    function X(iso) { return Lw + (day(iso) - lo) / (hi - lo) * (W - Lw - R); }
+    function XM(ms) { return Lw + (ms - lo) / (hi - lo) * (W - Lw - R); }
+    var dl = c.deadline ? X(c.deadline.date) : -999, bottom = y0 + steps.length * rowH;
+    var dEnd = dl > W - R - 130;
+    var dlW = c.deadline ? (c.deadline.label.length + 7) * 7 : 0;
+    var busy0 = c.deadline ? (dEnd ? dl - 6 - dlW : dl - 20) - 24 : -1, busy1 = c.deadline ? (dEnd ? dl + 20 : dl + 6 + dlW) + 24 : -1;
+    var s = '<svg class="gantt" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(c.process + " for " + c.item + ": planned against actual or revised dates") + '">' + ganttDefs();
+    var t = lo; while (new Date(t).getUTCDay() !== 1) t += DAY;
+    var stepDays = (hi - lo) / DAY > 70 ? 14 : 7;
+    for (; t <= hi; t += stepDays * DAY) {
+      var x = XM(t);
+      s += '<line class="gridl" x1="' + x + '" x2="' + x + '" y1="' + (y0 - 6) + '" y2="' + bottom + '"/>';
+      if (x < busy0 || x > busy1) s += '<text class="ax" x="' + x + '" y="' + (y0 - 14) + '" text-anchor="middle">' + fmtDay(isoOf(t)) + "</text>";
+    }
+    steps.forEach(function (st, i) {
+      var cy = y0 + i * rowH + rowH / 2, done = st.status === "done";
+      var a0 = st.revisedStart || st.start, a1 = stepEnd(st);
+      var p0 = X(st.start), p1 = Math.max(X(st.planned), p0 + 4), x0 = X(a0), x1 = Math.max(X(a1), x0 + 6);
+      var slip = diff(a1, st.planned), hitsDeadline = c.deadline && diff(a1, c.deadline.date) > 0 && i === steps.length - 1;
+      var delay = ' style="animation-delay:' + (i * 70) + 'ms"';
+      s += '<line class="gridl" x1="0" x2="' + W + '" y1="' + (cy + rowH / 2) + '" y2="' + (cy + rowH / 2) + '"/>';
+      s += '<text class="step-label' + (done ? " done" : "") + '" x="0" y="' + (cy + 4) + '">' + esc(st.step) + "</text>";
+      s += '<rect x="' + p0 + '" y="' + (cy + 7) + '" width="' + (p1 - p0) + '" height="4" rx="2" fill="var(--plan)"/>';
+      var fill = done ? "var(--good)" : st.status === "in_progress" ? "var(--accent)" : "var(--raised)";
+      s += '<rect class="gbar"' + delay + ' x="' + x0 + '" y="' + (cy - 9) + '" width="' + (x1 - x0) + '" height="12" rx="3" fill="' + fill + '" fill-opacity="' + (done ? 0.85 : 1) + '"' + (st.status === "not_started" ? ' stroke="var(--text-3)" stroke-dasharray="3 3"' : "") + "/>";
+      if (st.status === "in_progress") s += '<rect x="' + x0 + '" y="' + (cy - 9) + '" width="' + (x1 - x0) + '" height="12" rx="3" fill="url(#g-sheen)"/>';
+      if (slip > 0) {
+        var ox = Math.max(x0, X(st.planned)), oc = hitsDeadline ? "var(--bad)" : "var(--warn)", openSlip = !(done || st.status === "in_progress");
+        if (x1 - ox > 1) s += '<rect class="gbar"' + delay + ' x="' + ox + '" y="' + (cy - 9) + '" width="' + (x1 - ox) + '" height="12" rx="3" fill="' + (openSlip ? (hitsDeadline ? "url(#g-bad)" : "url(#g-warn)") : oc) + '"' + (openSlip ? ' stroke="' + oc + '" stroke-width="1"' : "") + "/>";
+      }
+      var label = slip > 0 ? "+" + slip + "d" : slip < 0 ? slip + "d" : done ? "done" : "on plan";
+      s += '<text class="slip" x="' + W + '" y="' + (cy + 4) + '" text-anchor="end" fill="' + (slip > 0 ? (hitsDeadline ? "var(--bad)" : "var(--warn)") : "var(--text-3)") + '">' + label + "</text>";
+    });
+    var tx = X(TODAY), gx = c.gate ? X(c.gate.date) : null;
+    var todayEnd = gx != null && gx > tx && gx - tx < 110;
+    s += '<line class="draw" pathLength="1" x1="' + tx + '" x2="' + tx + '" y1="' + (y0 - 6) + '" y2="' + (bottom + 4) + '" stroke="var(--accent)" stroke-width="1.5"/>' + liveDot(tx, y0 - 6);
+    s += '<text class="mark-label" x="' + (todayEnd ? tx - 4 : tx) + '" y="' + (H - 6) + '" text-anchor="' + (todayEnd ? "end" : "middle") + '" fill="var(--accent)">Today</text>';
+    if (c.deadline) {
+      s += '<line x1="' + dl + '" x2="' + dl + '" y1="' + (y0 - 22) + '" y2="' + (bottom + 4) + '" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      s += '<text class="mark-label" x="' + (dEnd ? dl - 6 : dl + 6) + '" y="' + (y0 - 14) + '" text-anchor="' + (dEnd ? "end" : "start") + '" fill="var(--bad)">' + esc(c.deadline.label + " " + fmtDay(c.deadline.date)) + "</text>";
+    }
+    if (c.gate) {
+      s += '<line x1="' + gx + '" x2="' + gx + '" y1="' + (y0 - 6) + '" y2="' + (bottom + 4) + '" stroke="var(--text-3)" stroke-width="1.25" stroke-dasharray="2 3"/>';
+      s += '<text class="mark-label" x="' + (todayEnd ? gx + 4 : gx) + '" y="' + (H - 6) + '" text-anchor="' + (gx > W - R - 90 ? "end" : todayEnd ? "start" : "middle") + '" fill="var(--text-2)">' + esc(c.gate.label + " " + fmtDay(c.gate.date)) + "</text>";
+    }
+    s += "</svg>";
+    var legend = '<div class="legend g-legend"><span><i style="background:var(--plan)"></i>Planned</span><span><i style="background:var(--good)"></i>Done</span><span><i style="background:var(--accent)"></i>In progress</span><span><i style="background:var(--raised);box-shadow:inset 0 0 0 1px var(--text-3)"></i>Not started</span><span><i style="background:var(--warn)"></i>Slip</span></div>';
+    el.innerHTML = head(esc(L.schedule), pick) + '<div class="panel-body"><div class="sched-chips">' + chips + '</div><div class="scroll-x">' + s + "</div>" + legend + "</div>";
+    $("itemPick").addEventListener("change", function (e) { state.item = e.target.value; renderSchedule(el); settle(el); });
+  }
+
+  // ---------- lists ----------
+  function renderAttention(el) {
+    var items = arr(D.attention).filter(function (a) { return !a.item || inScope(a.item); });
+    var h = head(esc(L.attention), '<span class="aside">' + items.length + "</span>") + '<ul class="list">';
+    if (!items.length) h += '<li class="empty">Nothing needs you right now</li>';
+    items.forEach(function (a, i) {
+      var due = a.due ? (diff(a.due, TODAY) <= 0 ? "Due today" : diff(a.due, TODAY) === 1 ? "Due tomorrow" : "Due " + fmtDay(a.due)) : "";
+      h += '<li class="att rise" style="--i:' + i + '"' + (a.item ? ' data-item="' + esc(a.item) + '"' : "") + ' tabindex="0" title="' + esc(a.detail || "") + '">' +
+        '<span class="sev sev-' + esc(a.severity) + '" aria-label="' + esc(SEV_LABEL[a.severity] || "") + '"></span><div class="title">' + esc(a.title) + "</div>" +
+        '<div class="foot">' + tag(a.item) + (due ? '<span class="chip' + (a.severity === "critical" ? " bad" : "") + '">' + esc(due) + "</span>" : "") + "</div></li>";
+    });
+    el.innerHTML = h + "</ul>";
+  }
+
+  function renderItems(el) {
+    var showGroup = state.group === "all" && multiGroup();
+    var items = scopedItems().slice().sort(function (a, b) {
+      var rank = { late: 0, at_risk: 1, on_track: 2, done: 3 };
+      return ((rank[a.status] || 0) - (rank[b.status] || 0)) || ((day(a.keyDate) || Infinity) - (day(b.keyDate) || Infinity));
+    });
+    var stages = arr(D.stages), hasQty = items.some(function (o) { return o.qty != null; }), hasDate = items.some(function (o) { return o.keyDate; });
+    // Extra columns the agent adds in dashboard.json: "columns": [{ "field": "value", "label": "Value", "format": "money" }]
+    var extraCols = arr(LAY.columns).filter(function (c) { return c && c.field; });
+    var numCol = function (c) { return /money|number|percent|days/.test(c.format || ""); };
+    var h = head(esc(L.itemTable), '<span class="aside">' + plural(items.length, L.item, L.items) + "</span>") +
+      '<div class="scroll-x"><table><thead><tr><th>ID</th>' + (showGroup ? "<th>" + esc(cap(L.group)) + "</th>" : "") + "<th>" + esc(L.title) + " and " + esc(L.subtitle.toLowerCase()) + "</th>" +
+      (hasQty ? '<th class="r">' + esc(L.qty) + "</th>" : "") + (stages.length ? "<th>Stage</th>" : "") + (hasDate ? "<th>" + esc(L.keyDate) + "</th>" : "") +
+      extraCols.map(function (c) { return "<th" + (numCol(c) ? ' class="r"' : "") + ">" + esc(c.label) + "</th>"; }).join("") + "<th>Status</th></tr></thead><tbody>";
+    items.forEach(function (o, n) {
+      var idx = stages.indexOf(o.stage);
+      var bar = stages.map(function (_, i) { return '<i class="' + (i < idx ? "past" : i === idx ? "now" : "") + '"></i>'; }).join("");
+      var when = o.keyDate ? '<div class="num">' + fmtDayY(o.keyDate) + '</div><div class="small muted">' + (o.status === "done" ? esc(statusLabel("done").toLowerCase()) : diff(o.keyDate, TODAY) === 0 ? "today" : diff(o.keyDate, TODAY) > 0 ? "in " + plural(diff(o.keyDate, TODAY), "day") : plural(-diff(o.keyDate, TODAY), "day") + " ago") + "</div>" : '<span class="muted">Not set</span>';
+      h += '<tr class="rise" style="--i:' + n + '" data-item="' + esc(o.id) + '" tabindex="0"><td>' + tag(o.id) + "</td>" +
+        (showGroup ? "<td>" + esc(groupName(o.group)) + "</td>" : "") +
+        "<td><div>" + esc(o.title) + '</div><div class="small muted">' + esc(o.subtitle || "") + "</div></td>" +
+        (hasQty ? '<td class="r num">' + (o.qty != null ? Number(o.qty).toLocaleString("en-US") : "") + "</td>" : "") +
+        (stages.length ? '<td><div class="stage-bar" aria-hidden="true">' + bar + '</div><div class="small muted">' + esc(o.stage || "") + "</div></td>" : "") +
+        (hasDate ? "<td>" + when + "</td>" : "") +
+        extraCols.map(function (c) { return "<td" + (numCol(c) ? ' class="r num"' : "") + ">" + esc(fmtValue(o[c.field], c.format)) + "</td>"; }).join("") +
+        '<td><span class="status"><i class="s-' + esc(o.status) + '"></i>' + esc(statusLabel(o.status)) + "</span></td></tr>";
+    });
+    el.innerHTML = h + "</tbody></table></div>";
+  }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+  function renderWaiting(el) {
+    var list = arr(D.waiting).filter(function (w) { return !w.item || inScope(w.item); }).sort(function (a, b) {
+      if ((a.status === "waiting") !== (b.status === "waiting")) return a.status === "waiting" ? -1 : 1;
+      return day(a.since) - day(b.since);
+    });
+    var n = list.filter(function (w) { return w.status === "waiting"; }).length;
+    var h = head(esc(L.waiting), '<span class="aside">' + n + " waiting</span>");
+    if (!list.length) h += '<div class="empty">Nothing out with anyone</div>';
+    list.forEach(function (w, i) {
+      var days = diff(TODAY, w.since), on = w.status === "waiting", long = on && days >= 7;
+      h += '<div class="wait rise" style="--i:' + i + '"' + (w.item ? ' data-item="' + esc(w.item) + '" tabindex="0"' : "") + '><div class="what">' + esc(w.what) + " " + tag(w.item) + "</div>" +
+        '<div class="days' + (long ? " t-warn" : on ? "" : " muted") + '">' + (on ? days + "d" : esc(w.status) + (w.resultOn ? " " + fmtDay(w.resultOn) : "")) + "</div>" +
+        (on ? '<div class="meter" aria-hidden="true"><i class="grow' + (long ? " long" : "") + '" style="width:' + Math.min(100, days / 14 * 100) + "%;animation-delay:" + i * 50 + 'ms"></i></div>' : "") + "</div>";
+    });
+    el.innerHTML = h;
+  }
+
+  function renderMail(el) {
+    var m = D.mail || {}, all = state.group === "all";
+    var keep = function (x) { return x.item ? inScope(x.item) : all; };
+    var need = arr(m.needsReply).filter(keep), later = arr(m.savedForLater).filter(keep);
+    var stale = need.filter(function (x) { return diff(TODAY, x.received) >= 2; }).length;
+    var wells = [["Need a reply", need.length, stale ? "t-warn" : ""], ["Unread", all ? m.unread : null], ["Important", all ? m.important : null], ["Watching", all ? m.watching : null], ["Saved for later", later.length]]
+      .filter(function (w) { return w[1] != null; });
+    var h = head(esc(L.mail), m.asOf ? '<span class="aside">as of ' + esc(fmtTime(m.asOf)) + "</span>" : "") +
+      '<div class="mail-nums">' + wells.map(function (w) { return '<div><b class="' + (w[2] || "") + '">' + esc(w[1]) + "</b><span>" + w[0] + "</span></div>"; }).join("") + "</div>";
+    need.forEach(function (x, i) {
+      var age = diff(TODAY, x.received);
+      h += '<div class="mail rise" style="--i:' + i + '"><div class="from">' + esc(x.from) + '</div><div class="subj">' + (x.channel ? '<span class="muted">' + esc(x.channel) + " · </span>" : "") + esc(x.subject) + "</div>" +
+        '<div class="side"><span class="age' + (age >= 2 ? " old" : "") + '">' + (age <= 0 ? "today" : age + "d") + "</span>" + tag(x.item) + "</div></div>";
+    });
+    if (!need.length) h += '<div class="empty">All answered</div>';
+    el.innerHTML = h;
+  }
+
+  // ---------- metric tiles (configured in dashboard.json, no code) ----------
+  // { "label": "Won this month", "of": "items", "op": "sum", "field": "value", "where": { "stage": "Won" },
+  //   "within": { "field": "closedOn", "period": "month" }, "target": 1000000, "format": "money" }
+  function metricRows(m) {
+    var rows = arr(String(m.of || "items").split(".").reduce(function (a, k) { return a && a[k]; }, D)).filter(function (r) {
+      if (r.group != null) return state.group === "all" || r.group === state.group;
+      if (r.item) return inScope(r.item);
+      return true;
+    });
+    var w = m.where || {};
+    rows = rows.filter(function (r) { return Object.keys(w).every(function (f) { var v = w[f]; return Array.isArray(v) ? v.indexOf(r[f]) >= 0 : r[f] === v; }); });
+    if (m.within && m.within.field) rows = rows.filter(function (r) { return inPeriod(r[m.within.field], m.within.period); });
+    return rows;
+  }
+  function inPeriod(d, period) {
+    if (!d) return false;
+    d = String(d).slice(0, 10);
+    if (period === "today") return d === TODAY;
+    if (period === "week") { var n = diff(TODAY, d); return n >= 0 && n < 7; }
+    if (period === "month") return d.slice(0, 7) === TODAY.slice(0, 7);
+    if (period === "year") return d.slice(0, 4) === TODAY.slice(0, 4);
+    return true;
+  }
+  function metricValue(m) {
+    var rows = metricRows(m), op = m.op || "count";
+    if (op === "count") return rows.length;
+    var vals = rows.map(function (r) { return Number(r[m.field]) || 0; });
+    var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    if (op === "sum") return sum;
+    if (op === "avg") return vals.length ? sum / vals.length : 0;
+    if (op === "max") return vals.length ? Math.max.apply(null, vals) : 0;
+    if (op === "min") return vals.length ? Math.min.apply(null, vals) : 0;
+    return rows.length;
+  }
+  function metricTile(m) {
+    var v = metricValue(m), t = { label: m.label || "Metric" };
+    if ((!m.format || m.format === "number") && Math.round(v) === v) t.value = v; else t.text = fmtValue(v, m.format);
+    if (m.target) {
+      var pct = Math.round(v / m.target * 100);
+      t.ring = Math.min(100, pct);
+      t.sub = "<span>" + pct + "% of " + esc(fmtValue(m.target, m.format)) + "</span>";
+    } else if (m.sub) t.sub = "<span>" + esc(m.sub) + "</span>";
+    if (m.tone) t.cls = "t-" + tone(m.tone);
+    return t;
+  }
+
+  // ---------- Google Tasks mirror ----------
+  function renderTasks(el) {
+    var T = D.tasks || {};
+    var all = arr(T.items).filter(function (t) { return !t.item || inScope(t.item); });
+    var open = all.filter(function (t) { return t.status !== "done"; });
+    var over = open.filter(function (t) { return t.due && diff(t.due, TODAY) < 0; });
+    var today = open.filter(function (t) { return t.due === TODAY; });
+    var doneW = all.filter(function (t) { return t.status === "done" && t.doneOn && diff(TODAY, t.doneOn) < 7; });
+    var aside = esc(T.list || "Google Tasks") + (T.asOf ? " · as of " + esc(fmtTime(T.asOf)) : "");
+    var h = head(esc(L.tasks), '<span class="aside">' + aside + "</span>") +
+      H.wells([{ label: "Open", value: open.length }, { label: "Due today", value: today.length, tone: today.length ? "accent" : "" }, { label: "Overdue", value: over.length, tone: over.length ? "bad" : "" }, { label: "Done this week", value: doneW.length, tone: "good" }]);
+    var show = open.slice().sort(function (a, b) {
+      return ((day(a.due) || Infinity) - (day(b.due) || Infinity)) || String(a.time || "99").localeCompare(String(b.time || "99"));
+    }).slice(0, LAY.tasksShown || 8).concat(doneW.slice(0, 3));
+    show.forEach(function (t, i) {
+      var done = t.status === "done", n = t.due ? diff(t.due, TODAY) : null;
+      var when = done ? "done " + fmtDay(t.doneOn) : n == null ? "no date" : n < 0 ? plural(-n, "day") + " late" : (n === 0 ? "today" : n === 1 ? "tomorrow" : weekday(t.due) + " " + fmtDay(t.due)) + (t.time ? " " + t.time : "");
+      var cls = done ? "" : n != null && n < 0 ? " over" : n === 0 ? " today" : "";
+      h += '<div class="task rise' + (done ? " done" : "") + '" style="--i:' + i + '"' + (t.item ? ' data-item="' + esc(t.item) + '" tabindex="0"' : "") + '><span class="box" aria-hidden="true"></span><div class="t">' + esc(t.title) + '</div><div class="when' + cls + '">' + esc(when) + "</div>" +
+        (t.item || t.notes ? '<div class="sub">' + tag(t.item) + "<span>" + esc(t.notes || "") + "</span></div>" : "") + "</div>";
+    });
+    if (!show.length) h += '<div class="empty">No tasks</div>';
+    el.innerHTML = h;
+  }
+
+  // ---------- agenda: anything with a clock time ----------
+  function renderAgenda(el) {
+    var days = LAY.agendaDays || 7;
+    var rows = arr(D.agenda).filter(function (a) { return (!a.item || inScope(a.item)) && a.at; })
+      .filter(function (a) { var n = diff(a.at.slice(0, 10), TODAY); return n >= 0 && n < days; })
+      .sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+    var nowT = D.updatedAt ? localParts(D.updatedAt).time : "", lastDay = "", marked = false;
+    var h = head(esc(L.agenda), '<span class="aside">next ' + plural(days, "day") + "</span>");
+    rows.forEach(function (a, i) {
+      var d = a.at.slice(0, 10), t = a.at.slice(11, 16);
+      if (d !== lastDay) { h += '<div class="agenda-day">' + (d === TODAY ? "Today" : diff(d, TODAY) === 1 ? "Tomorrow" : weekday(d) + " " + fmtDay(d)) + "</div>"; lastDay = d; }
+      var past = d === TODAY && t < nowT, now = !past && !marked && d === TODAY;
+      if (now) marked = true;
+      h += '<div class="slot rise' + (past ? " past" : "") + (now ? " now" : "") + '" style="--i:' + i + '"' + (a.item ? ' data-item="' + esc(a.item) + '" tabindex="0"' : "") + "><time>" + esc(t) + "</time><div>" + esc(a.title) + "</div><div>" + tag(a.item) + "</div>" +
+        (a.where || a.note ? '<div class="sub">' + esc([a.where, a.note].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>";
+    });
+    if (!rows.length) h += '<div class="empty">Nothing booked</div>';
+    el.innerHTML = h;
+  }
+
+  // ---------- levels: stock, budget, capacity ----------
+  function renderLevels(el) {
+    var rows = arr(D.levels).filter(function (r) { return r.group == null || state.group === "all" || r.group === state.group; });
+    var low = rows.filter(function (r) { return r.min != null && r.value <= r.min * 1.5; }).length;
+    var h = head(esc(L.levels), '<span class="aside">' + low + " running low</span>") + '<div class="panel-body bars">';
+    rows.forEach(function (r, i) {
+      var min = r.min || 0, max = r.max || Math.max(r.value, min * 2, 1);
+      var t = r.min != null && r.value <= min ? "bad" : r.min != null && r.value <= min * 1.5 ? "warn" : "good";
+      h += '<div class="lv"><div class="name"><b>' + esc(r.name) + "</b>" + (r.sub ? "<span>" + esc(r.sub) + "</span>" : "") + "</div>" +
+        '<div class="track rel"><i class="fill grow tone-' + t + '" style="width:' + Math.min(100, r.value / max * 100) + "%;animation-delay:" + i * 50 + 'ms"></i>' +
+        (r.min != null ? '<span class="target-mark" style="left:' + Math.min(100, min / max * 100) + '%" title="Minimum ' + esc(min) + '"></span>' : "") + "</div>" +
+        '<div class="val' + (t !== "good" ? " t-" + t : "") + '">' + esc(fmtValue(r.value)) + (r.unit ? " " + esc(r.unit) : "") + "</div></div>";
+    });
+    el.innerHTML = h + "</div>";
+  }
+
+  // ---------- goals: a number moving toward a target by a date ----------
+  // { id, title, current, target, unit, start, due, format, group, history: [{ date, value }] }
+  function renderGoals(el) {
+    var rows = arr(D.goals).filter(function (g) { return g.group == null || state.group === "all" || g.group === state.group; });
+    var h = head(esc(L.goals), '<span class="aside">' + plural(rows.length, "goal") + "</span>");
+    rows.forEach(function (g, i) {
+      var pct = g.target ? Math.min(100, g.current / g.target * 100) : 0;
+      var expected = null, pace = "";
+      if (g.start && g.due && g.target) {
+        var span = diff(g.due, g.start), gone = Math.min(Math.max(diff(TODAY, g.start), 0), span);
+        expected = span > 0 ? Math.round(gone / span * 100) : 100;
+        pace = pct >= 100 ? "good" : pct + 0.5 >= expected ? "good" : pct >= expected - 15 ? "warn" : "bad";
+      }
+      var paceText = { good: pct >= 100 ? "Reached" : "On pace", warn: "A little behind", bad: "Behind" }[pace] || "";
+      h += '<div class="goal rise" style="--i:' + i + '"><div class="goal-top"><b>' + esc(g.title) + '</b><span class="val">' + esc(fmtValue(g.current, g.format)) + " / " + esc(fmtValue(g.target, g.format)) + (g.unit ? " " + esc(g.unit) : "") + "</span></div>" +
+        '<div class="track rel"><i class="fill grow tone-' + (pace || "accent") + '" style="width:' + pct + "%;animation-delay:" + i * 60 + 'ms"></i>' +
+        (expected != null && expected < 100 ? '<span class="target-mark" style="left:' + expected + '%" title="Where you should be today"></span>' : "") + "</div>" +
+        '<div class="goal-foot">' + (paceText ? H.chip(paceText, pace) : "") + (g.due ? '<span class="small muted">by ' + fmtDayY(g.due) + (diff(g.due, TODAY) >= 0 ? ", " + plural(diff(g.due, TODAY), "day") + " left" : "") + "</span>" : "") + "</div></div>";
+    });
+    el.innerHTML = h;
+  }
+
+  // ---------- routines: things done on a rhythm, last 14 days ----------
+  // { name, sub, perWeek, done: ["2026-11-27", ...], skip: [weekday numbers 0-6 that don't count] }
+  function renderHabits(el) {
+    var rows = arr(D.habits).filter(function (r) { return r.group == null || state.group === "all" || r.group === state.group; });
+    var days = []; for (var k = 13; k >= 0; k--) days.push(isoOf(day(TODAY) - k * DAY));
+    var weekStart = isoOf(day(TODAY) - ((new Date(day(TODAY)).getUTCDay() + 6) % 7) * DAY);
+    var h = head(esc(L.habits), '<span class="aside">last 14 days</span>');
+    rows.forEach(function (r, i) {
+      var done = arr(r.done), skip = arr(r.skip);
+      var streak = 0;
+      for (var j = days.length - 1; j >= 0; j--) {
+        var wd = new Date(day(days[j])).getUTCDay();
+        if (skip.indexOf(wd) >= 0) continue;
+        if (done.indexOf(days[j]) >= 0) streak++;
+        else if (days[j] !== TODAY) break;
+      }
+      var thisWeek = done.filter(function (d) { return d >= weekStart && d <= TODAY; }).length;
+      h += '<div class="habit rise" style="--i:' + i + '"><div class="name"><b>' + esc(r.name) + "</b>" + (r.sub ? "<span>" + esc(r.sub) + "</span>" : "") + "</div>" +
+        '<div class="streak">' + (r.perWeek ? thisWeek + "/" + r.perWeek + " this week" : "") + (streak > 1 ? " · " + streak + " in a row" : "") + "</div>" +
+        '<div class="days" aria-label="' + esc(r.name) + ": done on " + done.filter(function (d) { return days.indexOf(d) >= 0; }).length + ' of the last 14 days">' +
+        days.map(function (d, n) {
+          var wd = new Date(day(d)).getUTCDay();
+          return '<i class="pop' + (done.indexOf(d) >= 0 ? " on" : "") + (d === TODAY ? " today" : "") + (skip.indexOf(wd) >= 0 ? " off" : "") + '" style="animation-delay:' + (i * 40 + n * 18) + 'ms" title="' + fmtDay(d) + '"></i>';
+        }).join("") + "</div></div>";
+    });
+    h += '<div class="panel-body" style="padding-top:8px"><div class="days-axis"><span>' + fmtDay(days[0]) + "</span><span>today</span></div></div>";
+    el.innerHTML = h;
+  }
+
+  // ---------- practice: quizzes, tests, drills ----------
+  // { sessions: [{ date, subject, topic, score, total }], topics: [{ subject, topic, mastery, nextReview }] }
+  function renderPractice(el) {
+    var P = D.practice || {};
+    var sessions = arr(P.sessions).slice().sort(function (a, b) { return day(a.date) - day(b.date); });
+    var topics = arr(P.topics).slice().sort(function (a, b) { return (a.mastery || 0) - (b.mastery || 0); });
+    var week = sessions.filter(function (s) { var n = diff(TODAY, s.date); return n >= 0 && n < 7; });
+    var pctOf = function (s) { return s.total ? s.score / s.total * 100 : 0; };
+    var avg = week.length ? Math.round(week.reduce(function (a, s) { return a + pctOf(s); }, 0) / week.length) : null;
+    var due = topics.filter(function (t) { return t.nextReview && diff(t.nextReview, TODAY) <= 0; });
+    var h = head(esc(L.practice), '<span class="aside">' + plural(sessions.length, "session") + " so far</span>") +
+      H.wells([
+        { label: "Sessions this week", value: week.length },
+        { label: "Average score this week", value: avg == null ? "–" : avg + "%", tone: avg == null ? "" : avg >= 75 ? "good" : avg >= 50 ? "warn" : "bad" },
+        { label: "Topics due for review", value: due.length, tone: due.length ? "accent" : "" }
+      ]);
+    var byDay = {};
+    sessions.forEach(function (s) { (byDay[s.date] = byDay[s.date] || []).push(pctOf(s)); });
+    var points = Object.keys(byDay).sort().map(function (d) { return { date: d, value: Math.round(byDay[d].reduce(function (a, b) { return a + b; }, 0) / byDay[d].length) }; });
+    var left = topics.length ? "<div><h3>Topics, weakest first</h3>" + H.bars(topics.slice(0, 8).map(function (t) {
+      return { label: t.topic, sub: t.subject + (t.nextReview ? " · review " + (diff(t.nextReview, TODAY) <= 0 ? "now" : fmtDay(t.nextReview)) : ""), value: t.mastery || 0, tone: (t.mastery || 0) >= 75 ? "good" : (t.mastery || 0) >= 50 ? "warn" : "bad", right: (t.mastery || 0) + "%" };
+    }), { max: 100 }) + "</div>" : "";
+    var right = points.length > 1 ? "<div><h3>Score by day</h3>" + H.line(points, { target: P.targetPct || 80, format: "percent", label: "Practice score by day" }) + "</div>" : "";
+    el.innerHTML = h + (left || right ? '<div class="practice-grid">' + left + right + "</div>" : "");
+  }
+
+  function renderActivity(el) {
+    var items = arr(D.activity).filter(function (a) { return !a.item || inScope(a.item); }).sort(function (a, b) { return a.at < b.at ? 1 : -1; }).slice(0, 12);
+    var h = head(esc(L.activity), '<span class="aside">latest first</span>');
+    items.forEach(function (a, i) {
+      h += '<div class="act rise" style="--i:' + i + '"><time datetime="' + esc(a.at) + '">' + esc(fmtTime(a.at)) + "</time><div>" + esc(a.text) + "</div>" + tag(a.item) + '<div class="ev">' + esc(a.evidence || "") + "</div></div>";
+    });
+    if (!items.length) h += '<div class="empty">No changes yet</div>';
+    el.innerHTML = h;
+  }
+})();
+</script>

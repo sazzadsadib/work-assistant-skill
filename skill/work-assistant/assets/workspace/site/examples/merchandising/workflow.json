@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "sample": true,
+  "confirmedOn": "2026-11-20",
+  "reviewOn": "2026-12-04",
+  "domain": {
+    "name": "Buying-house merchandising",
+    "role": "Merchandiser handling orders across four factories",
+    "goal": "No missed sample or ex-factory date; buyers get answers within a day"
+  },
+  "item": {
+    "label": "order",
+    "fields": [
+      "id",
+      "group",
+      "title",
+      "subtitle",
+      "qty",
+      "stage",
+      "keyDate",
+      "status"
+    ],
+    "titleIs": "buyer",
+    "subtitleIs": "style",
+    "keyDateIs": "ex-factory date"
+  },
+  "groups": {
+    "label": "factory",
+    "list": [
+      "Rahman Knitwear",
+      "Delta Sweaters",
+      "Nilgiri Denim",
+      "Sabuj Apparels"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "Enquiry",
+      "movesOnWhen": "Buyer sends a tech pack or request for price"
+    },
+    {
+      "stage": "Costing",
+      "movesOnWhen": "Costing sheet sent to the buyer"
+    },
+    {
+      "stage": "Negotiation",
+      "movesOnWhen": "Price agreed in writing"
+    },
+    {
+      "stage": "Confirmed",
+      "movesOnWhen": "PO received"
+    },
+    {
+      "stage": "Sampling",
+      "movesOnWhen": "PP sample approved"
+    },
+    {
+      "stage": "Materials in-house",
+      "movesOnWhen": "All fabric and trims received and inspected"
+    },
+    {
+      "stage": "Production",
+      "movesOnWhen": "Final inspection passed"
+    },
+    {
+      "stage": "Shipped",
+      "movesOnWhen": "Goods leave the factory; BL issued"
+    }
+  ],
+  "processes": [
+    {
+      "process": "PP sample",
+      "steps": [
+        {
+          "step": "Sample program issued",
+          "days": 2,
+          "worst": 3
+        },
+        {
+          "step": "Fabric cut",
+          "days": 3,
+          "worst": 5,
+          "after": "Sample program issued"
+        },
+        {
+          "step": "Sewing",
+          "days": 2,
+          "worst": 4,
+          "after": "Fabric cut"
+        },
+        {
+          "step": "Wash",
+          "days": 1,
+          "worst": 3,
+          "after": "Sewing"
+        },
+        {
+          "step": "Finishing",
+          "days": 1,
+          "worst": 2,
+          "after": "Wash"
+        },
+        {
+          "step": "Submit to buyer",
+          "days": 1,
+          "after": "Finishing",
+          "critical": true
+        }
+      ],
+      "risks": [
+        "Wash house backlog in peak season",
+        "Imported fabric held at customs"
+      ]
+    },
+    {
+      "process": "Bulk production",
+      "steps": [
+        {
+          "step": "Cutting",
+          "days": 4,
+          "worst": 6
+        },
+        {
+          "step": "Sewing",
+          "days": 18,
+          "worst": 24,
+          "after": "Cutting"
+        },
+        {
+          "step": "Finishing and packing",
+          "days": 8,
+          "worst": 10,
+          "after": "Sewing"
+        },
+        {
+          "step": "Final inspection",
+          "days": 1,
+          "worst": 2,
+          "after": "Finishing and packing"
+        },
+        {
+          "step": "Ex-factory",
+          "days": 1,
+          "after": "Final inspection",
+          "critical": true
+        }
+      ],
+      "risks": [
+        "Line output below plan",
+        "Inspection slot not booked in time"
+      ]
+    }
+  ],
+  "parties": [
+    {
+      "name": "Buyer QA offices",
+      "replyDays": 2
+    },
+    {
+      "name": "Buyer merchandisers",
+      "replyDays": 3
+    },
+    {
+      "name": "Trims suppliers",
+      "replyDays": 3
+    },
+    {
+      "name": "Factories",
+      "replyDays": 1
+    }
+  ],
+  "watchRules": [
+    {
+      "when": "Sample sent and no buyer reply",
+      "afterDays": 5,
+      "then": "Draft a chaser and remind the user"
+    },
+    {
+      "when": "A step's planned end has passed and it is not done",
+      "afterDays": 0,
+      "then": "Ask the factory for status"
+    },
+    {
+      "when": "Mail waiting on the user",
+      "afterDays": 2,
+      "then": "List it in the daily summary"
+    }
+  ],
+  "critical": [
+    "Ex-factory date",
+    "PP approval before bulk cutting"
+  ],
+  "channels": [
+    {
+      "kind": "email",
+      "provider": "Microsoft 365",
+      "account": "merch@northwind.example",
+      "readOnly": true,
+      "scope": {
+        "counts": [
+          "Mail to the owner from buyers, factories and suppliers"
+        ],
+        "ignore": [
+          "Newsletters",
+          "Personal",
+          "Banking"
+        ]
+      }
+    },
+    {
+      "kind": "slack",
+      "workspace": "Northwind",
+      "readOnly": true,
+      "scope": {
+        "counts": [
+          "Direct messages",
+          "Mentions of the owner",
+          "#merch",
+          "#qa"
+        ],
+        "ignore": [
+          "#random",
+          "#social"
+        ]
+      }
+    },
+    {
+      "kind": "whatsapp",
+      "method": "owner forwards important messages",
+      "readOnly": true,
+      "scope": {
+        "counts": [
+          "Factory groups the owner forwards"
+        ],
+        "ignore": [
+          "Personal chats"
+        ]
+      }
+    }
+  ],
+  "rhythm": {
+    "checkIns": [
+      "09:00",
+      "13:00",
+      "17:30"
+    ],
+    "timezone": "Asia/Dhaka",
+    "quietHours": {
+      "from": "21:00",
+      "to": "08:00"
+    },
+    "reminderStyle": "Once, then in the daily summary; critical items every check-in",
+    "dashboardViewers": [
+      "Merchandising manager",
+      "Factory owners"
+    ]
+  },
+  "access": [
+    {
+      "what": "GitHub repository work-os-northwind",
+      "granted": "2026-11-20",
+      "revoke": "GitHub, Settings, Applications"
+    },
+    {
+      "what": "Google Tasks",
+      "granted": "2026-11-20",
+      "revoke": "Google Account, Security, Third-party access"
+    }
+  ],
+  "taskApp": {
+    "provider": "Google Tasks",
+    "list": "Work"
+  },
+  "calendar": {
+    "provider": "Google Calendar"
+  },
+  "role": {
+    "primary": "merchandiser",
+    "skills": [
+      "operations"
+    ]
+  }
+}

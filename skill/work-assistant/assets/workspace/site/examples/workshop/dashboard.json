@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "title": "Workshop today",
+  "labels": {
+    "item": "job", "items": "jobs",
+    "group": "bay", "groups": "bays", "allGroups": "All bays",
+    "keyDate": "Promised", "title": "Vehicle", "subtitle": "Work",
+    "groupHealth": "Bays", "calendar": "Promised delivery dates", "itemTable": "Job cards",
+    "waiting": "Waiting for parts", "agenda": "Today in the workshop", "levels": "Parts stock",
+    "status": { "done": "Delivered" }
+  },
+  "tiles": [
+    "openItems",
+    { "label": "Ready for pickup", "of": "items", "op": "count", "where": { "stage": "Ready" }, "tone": "good" },
+    { "label": "Delivered this week", "of": "items", "op": "count", "where": { "stage": "Delivered" }, "within": { "field": "deliveredOn", "period": "week" } },
+    "waiting"
+  ],
+  "columns": [{ "field": "mechanic", "label": "Mechanic", "format": "text" }],
+  "sections": [
+    "groupFilter",
+    "tiles",
+    ["agenda", "attention"],
+    ["groupHealth", "pipeline"],
+    ["tasks", "levels"],
+    "itemTable",
+    "waiting",
+    "activity"
+  ]
+}

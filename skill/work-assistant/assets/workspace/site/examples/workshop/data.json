@@ -1,0 +1,301 @@
+{
+  "schema": 3,
+  "sample": true,
+  "workspace": "Karim Motors, Tejgaon",
+  "timezone": "Asia/Dhaka",
+  "updatedAt": "2026-11-27T09:40:00+06:00",
+  "updatedBy": "Muse",
+  "stages": [
+    "Received",
+    "Diagnosis",
+    "Waiting for parts",
+    "Repair",
+    "Quality check",
+    "Ready",
+    "Delivered"
+  ],
+  "groups": [
+    {
+      "id": "B1",
+      "name": "Bay 1",
+      "sub": "Lift, brakes"
+    },
+    {
+      "id": "B2",
+      "name": "Bay 2",
+      "sub": "Engine"
+    },
+    {
+      "id": "B3",
+      "name": "Bay 3",
+      "sub": "Service, AC"
+    }
+  ],
+  "items": [
+    {
+      "id": "JC-3341",
+      "group": "B1",
+      "title": "Toyota Axio 2015",
+      "subtitle": "Brake pads and rotors",
+      "mechanic": "Sohel",
+      "stage": "Waiting for parts",
+      "keyDate": "2026-11-27",
+      "status": "late"
+    },
+    {
+      "id": "JC-3343",
+      "group": "B2",
+      "title": "Honda Vezel 2017",
+      "subtitle": "Engine misfire",
+      "mechanic": "Jamal",
+      "stage": "Diagnosis",
+      "keyDate": "2026-11-29",
+      "status": "at_risk"
+    },
+    {
+      "id": "JC-3344",
+      "group": "B3",
+      "title": "Toyota Premio 2016",
+      "subtitle": "Full service",
+      "mechanic": "Rana",
+      "stage": "Repair",
+      "keyDate": "2026-11-27",
+      "status": "on_track"
+    },
+    {
+      "id": "JC-3345",
+      "group": "B3",
+      "title": "Nissan X-Trail 2014",
+      "subtitle": "AC not cooling",
+      "mechanic": "Rana",
+      "stage": "Quality check",
+      "keyDate": "2026-11-27",
+      "status": "on_track"
+    },
+    {
+      "id": "JC-3339",
+      "group": "B1",
+      "title": "Toyota Allion 2018",
+      "subtitle": "Suspension bushes",
+      "mechanic": "Sohel",
+      "stage": "Ready",
+      "keyDate": "2026-11-27",
+      "status": "on_track"
+    },
+    {
+      "id": "JC-3346",
+      "group": "B2",
+      "title": "Mitsubishi Pajero 2012",
+      "subtitle": "Timing belt",
+      "mechanic": "Jamal",
+      "stage": "Received",
+      "keyDate": "2026-12-01",
+      "status": "on_track"
+    },
+    {
+      "id": "JC-3335",
+      "group": "B3",
+      "title": "Toyota Corolla 2013",
+      "subtitle": "Oil change",
+      "mechanic": "Rana",
+      "stage": "Delivered",
+      "keyDate": "2026-11-25",
+      "deliveredOn": "2026-11-25",
+      "status": "done"
+    },
+    {
+      "id": "JC-3337",
+      "group": "B1",
+      "title": "Honda Fit 2016",
+      "subtitle": "Brake service",
+      "mechanic": "Sohel",
+      "stage": "Delivered",
+      "keyDate": "2026-11-26",
+      "deliveredOn": "2026-11-26",
+      "status": "done"
+    }
+  ],
+  "attention": [
+    {
+      "severity": "critical",
+      "title": "Axio promised today, pads not in",
+      "detail": "Parts shop says 4 pm. Call the owner before noon and offer Saturday",
+      "item": "JC-3341",
+      "due": "2026-11-27"
+    },
+    {
+      "severity": "warning",
+      "title": "Vezel misfire still not found",
+      "detail": "Two coils tested fine. Injector test needs the scanner from Bay 3",
+      "item": "JC-3343",
+      "due": "2026-11-29"
+    },
+    {
+      "severity": "warning",
+      "title": "Engine oil below minimum",
+      "detail": "18 litres left, 4 services booked tomorrow need 16",
+      "item": null,
+      "due": "2026-11-28"
+    }
+  ],
+  "waiting": [
+    {
+      "item": "JC-3341",
+      "what": "Brake pads (Axio, front)",
+      "with": "Nawab Auto Parts",
+      "since": "2026-11-25",
+      "status": "waiting"
+    },
+    {
+      "item": "JC-3343",
+      "what": "Ignition coil",
+      "with": "Japan Auto, Bangla Motor",
+      "since": "2026-11-26",
+      "status": "waiting"
+    }
+  ],
+  "agenda": [
+    {
+      "at": "2026-11-27T09:00",
+      "title": "Pajero drop-off",
+      "item": "JC-3346",
+      "where": "Bay 2"
+    },
+    {
+      "at": "2026-11-27T11:30",
+      "title": "Allion pickup, collect payment",
+      "item": "JC-3339",
+      "note": "Bill ৳12,400"
+    },
+    {
+      "at": "2026-11-27T14:00",
+      "title": "X-Trail road test",
+      "item": "JC-3345",
+      "where": "Bay 3"
+    },
+    {
+      "at": "2026-11-27T16:00",
+      "title": "Brake pads arrive",
+      "item": "JC-3341",
+      "note": "Nawab Auto Parts"
+    },
+    {
+      "at": "2026-11-27T17:30",
+      "title": "Premio pickup",
+      "item": "JC-3344"
+    },
+    {
+      "at": "2026-11-28T10:00",
+      "title": "4 services booked",
+      "item": null,
+      "where": "Bay 3"
+    }
+  ],
+  "levels": [
+    {
+      "name": "Engine oil 5W-30",
+      "sub": "litres",
+      "value": 18,
+      "min": 20,
+      "max": 60,
+      "unit": "L"
+    },
+    {
+      "name": "Brake pads, Axio",
+      "sub": "sets",
+      "value": 0,
+      "min": 2,
+      "max": 8,
+      "unit": "sets"
+    },
+    {
+      "name": "Oil filters",
+      "value": 9,
+      "min": 6,
+      "max": 30,
+      "unit": "pcs"
+    },
+    {
+      "name": "Coolant",
+      "value": 12,
+      "min": 5,
+      "max": 20,
+      "unit": "L"
+    },
+    {
+      "name": "Wiper blades",
+      "value": 14,
+      "min": 6,
+      "max": 20,
+      "unit": "pcs"
+    }
+  ],
+  "tasks": {
+    "list": "Work · Workshop",
+    "asOf": "2026-11-27T09:40:00+06:00",
+    "items": [
+      {
+        "title": "Call Axio owner about delay",
+        "due": "2026-11-27",
+        "time": "11:00",
+        "item": "JC-3341",
+        "notes": "Offer Saturday 10 am",
+        "status": "open"
+      },
+      {
+        "title": "Order 40 L engine oil",
+        "due": "2026-11-27",
+        "time": "12:00",
+        "item": null,
+        "notes": "Supplier: Padma Lubricants",
+        "status": "open"
+      },
+      {
+        "title": "Borrow scanner for Vezel injector test",
+        "due": "2026-11-27",
+        "item": "JC-3343",
+        "status": "open"
+      },
+      {
+        "title": "Send Pajero estimate",
+        "due": "2026-11-28",
+        "item": "JC-3346",
+        "notes": "Timing belt kit + water pump",
+        "status": "open"
+      },
+      {
+        "title": "Chase coil from Japan Auto",
+        "due": "2026-11-26",
+        "item": "JC-3343",
+        "status": "open"
+      },
+      {
+        "title": "Invoice Honda Fit",
+        "due": "2026-11-26",
+        "item": "JC-3337",
+        "status": "done",
+        "doneOn": "2026-11-26"
+      }
+    ]
+  },
+  "activity": [
+    {
+      "at": "2026-11-27T09:10:00+06:00",
+      "text": "Moved Pajero to Received",
+      "evidence": "Owner dropped the car at 9:05",
+      "item": "JC-3346"
+    },
+    {
+      "at": "2026-11-26T18:20:00+06:00",
+      "text": "Marked Honda Fit delivered",
+      "evidence": "Ticked \"Invoice Honda Fit\" in Google Tasks",
+      "item": "JC-3337"
+    },
+    {
+      "at": "2026-11-26T15:00:00+06:00",
+      "text": "Flagged engine oil as low",
+      "evidence": "Stock count by Rana: 18 L",
+      "item": null
+    }
+  ]
+}

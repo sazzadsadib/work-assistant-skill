@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "not started",
+  "confirmedOn": null,
+  "reviewOn": null,
+  "language": null,
+  "role": {
+    "primary": null,
+    "skills": []
+  },
+  "privacy": {
+    "mode": "standard",
+    "keepOffDashboard": []
+  },
+  "goals": [],
+  "routines": [],
+  "domain": {
+    "name": null,
+    "role": null,
+    "goal": null
+  },
+  "item": {
+    "label": null,
+    "fields": [],
+    "titleIs": null,
+    "subtitleIs": null,
+    "keyDateIs": null
+  },
+  "groups": {
+    "label": null,
+    "list": []
+  },
+  "stages": [],
+  "processes": [],
+  "parties": [],
+  "watchRules": [],
+  "critical": [],
+  "channels": [],
+  "rhythm": {
+    "checkIns": [
+      "09:00",
+      "13:00",
+      "17:30"
+    ],
+    "timezone": null,
+    "quietHours": {
+      "from": "21:00",
+      "to": "08:00"
+    },
+    "reminderStyle": "Once, then in the morning summary; critical items at every check-in",
+    "dashboardPrivacy": null,
+    "dashboardViewers": []
+  },
+  "access": [],
+  "dashboard": {
+    "link": null,
+    "host": null
+  },
+  "openQuestions": [],
+  "_example": "See site/examples/merchandising/workflow.json for a filled-in spec",
+  "standingRules": [],
+  "autonomy": {
+    "note": "act: do it without asking (asking about these is a mistake). ask: ask the owner once for that action. never: do not do it. Anything inside the working folder or the owner's own task list and calendar events you made counts as act; anything that leaves the owner's private space counts as ask.",
+    "act": [
+      "read channels",
+      "create, update, move and complete tasks",
+      "delete tasks you created",
+      "create, update and delete calendar events you created",
+      "write files in the working folder",
+      "build the dashboard and send it to the owner",
+      "message the owner",
+      "save the owner profile and corrections to memory",
+      "fix your own mistakes"
+    ],
+    "ask": [
+      "connect an account or widen access",
+      "message anyone other than the owner",
+      "delete or change tasks or events the owner made",
+      "share or publish the dashboard",
+      "change anything in a work tool",
+      "anything that costs money"
+    ],
+    "never": [
+      "send, reply, forward, react, delete, label or mark as read in any channel",
+      "store passwords, codes, keys or card numbers",
+      "enter payment details",
+      "sign up for anything with the owner's work accounts",
+      "create a task without a due date"
+    ]
+  },
+  "taskRules": {
+    "requireDue": true,
+    "requireNotes": true,
+    "requireRef": true,
+    "timeInTitle": true,
+    "maxOpen": 25,
+    "windowDays": 7
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Work OS dashboard layout",
+  "type": "object",
+  "required": ["schema", "sections"],
+  "properties": {
+    "schema": { "const": 1 },
+    "title": { "type": "string" },
+    "currency": { "type": "string", "description": "Shown before money values, e.g. ৳, $, €" },
+    "compactMoney": { "type": "boolean", "description": "Show large money as lakh/crore or K/M. Default true" },
+    "agendaDays": { "type": "integer", "minimum": 1, "maximum": 31 },
+    "tasksShown": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "labels": {
+      "type": "object",
+      "description": "Words the page uses. Any key left out falls back to a general word.",
+      "properties": {
+        "item": { "type": "string" }, "items": { "type": "string" },
+        "group": { "type": "string" }, "groups": { "type": "string" }, "allGroups": { "type": "string" },
+        "keyDate": { "type": "string" }, "title": { "type": "string" }, "subtitle": { "type": "string" }, "qty": { "type": "string" },
+        "groupHealth": { "type": "string" }, "pipeline": { "type": "string" }, "calendar": { "type": "string" },
+        "schedule": { "type": "string" }, "attention": { "type": "string" }, "itemTable": { "type": "string" },
+        "waiting": { "type": "string" }, "mail": { "type": "string" }, "activity": { "type": "string" },
+        "tasks": { "type": "string" }, "agenda": { "type": "string" }, "levels": { "type": "string" },
+        "status": {
+          "type": "object",
+          "properties": { "on_track": { "type": "string" }, "at_risk": { "type": "string" }, "late": { "type": "string" }, "done": { "type": "string" } }
+        }
+      }
+    },
+    "tiles": {
+      "type": "array", "maxItems": 4,
+      "items": {
+        "anyOf": [
+          { "enum": ["openItems", "onTrackPct", "stepsBehind", "waiting", "needsReply", "unread", "nextKeyDate", "doneItems"] },
+          {
+            "type": "object", "required": ["label"],
+            "properties": {
+              "label": { "type": "string" },
+              "of": { "type": "string", "description": "Which list in data.json, default items" },
+              "op": { "enum": ["count", "sum", "avg", "min", "max"] },
+              "field": { "type": "string" },
+              "where": { "type": "object" },
+              "within": { "type": "object", "properties": { "field": { "type": "string" }, "period": { "enum": ["today", "week", "month", "year"] } } },
+              "target": { "type": "number" },
+              "format": { "enum": ["number", "money", "percent", "days", "text"] },
+              "tone": { "enum": ["good", "warn", "bad", "accent", "muted"] },
+              "sub": { "type": "string" }
+            }
+          }
+        ]
+      }
+    },
+    "columns": {
+      "type": "array",
+      "items": { "type": "object", "required": ["field", "label"], "properties": { "field": { "type": "string" }, "label": { "type": "string" }, "format": { "type": "string" } } }
+    },
+    "components": { "type": "array", "items": { "type": "string", "pattern": "^components/[\\w-]+\\.js$" } },
+    "sections": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "$ref": "#/$defs/component" },
+          { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/component" } }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "component": { "type": "string", "description": "A built-in panel (groupFilter, tiles, groupHealth, pipeline, calendar, schedule, attention, tasks, agenda, itemTable, waiting, mail, levels, activity) or the name of a registered custom panel" }
+  }
+}

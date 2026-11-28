@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "title": "Sales desk",
+  "currency": "৳",
+  "labels": {
+    "item": "deal", "items": "deals",
+    "group": "territory", "groups": "territories", "allGroups": "All territories",
+    "keyDate": "Expected close", "title": "Client", "subtitle": "Product",
+    "groupHealth": "Territories", "calendar": "Expected closes", "itemTable": "Deals",
+    "waiting": "Waiting on clients", "agenda": "Calls and visits", "tasks": "Tasks",
+    "status": { "done": "Closed" }
+  },
+  "tiles": [
+    { "label": "Won this month", "of": "items", "op": "sum", "field": "value", "where": { "stage": "Won" }, "within": { "field": "closedOn", "period": "month" }, "target": 2500000, "format": "money" },
+    { "label": "Open pipeline", "of": "items", "op": "sum", "field": "value", "where": { "stage": ["Lead", "Meeting", "Quote", "Negotiation"] }, "format": "money", "sub": "Lead to negotiation" },
+    { "label": "In negotiation", "of": "items", "op": "count", "where": { "stage": "Negotiation" } },
+    "waiting"
+  ],
+  "columns": [{ "field": "value", "label": "Value", "format": "money" }],
+  "components": ["components/sales-target.js"],
+  "sections": [
+    "groupFilter",
+    "tiles",
+    ["salesTarget", "pipeline"],
+    ["agenda", "attention"],
+    ["tasks", "waiting"],
+    "calendar",
+    "schedule",
+    "itemTable",
+    "mail",
+    "activity"
+  ]
+}

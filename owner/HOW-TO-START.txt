@@ -1,0 +1,60 @@
+HOW TO START YOUR WORK ASSISTANT
+(Bangla below)
+
+The assistant is a skill: work-assistant-skill.zip. Inside is one folder, work-assistant, with
+SKILL.md at its top. The files next to this one (SOUL.txt, MEMORY.txt, PROJECT-INSTRUCTIONS.txt)
+are for you; they are not in the zip.
+
+A. APPS THAT INSTALL SKILLS (for example Claude, and other apps that read SKILL.md)
+1. Open the app's Skills settings and upload work-assistant-skill.zip.
+   (Claude: Settings > Capabilities > Skills > Upload skill. Make sure code execution is on.)
+2. Paste SOUL.txt into the app's custom instructions, if it has them.
+3. Start a chat and send: "Set up my work assistant."
+
+B. APPS WITH PROJECTS BUT NO SKILL UPLOAD (for example ChatGPT)
+1. Create a Project. Upload work-assistant-skill.zip to the project's files.
+2. Paste the text from PROJECT-INSTRUCTIONS.txt into the project's instructions box.
+3. Start a chat in the project and send: "Set up my work assistant using SKILL.md."
+
+C. MUSE IN WHATSAPP, OR ANY CHAT WITHOUT SETTINGS
+1. Paste SOUL.txt into Muse's Soul (once).
+2. Send the text from PROJECT-INSTRUCTIONS.txt as your first message.
+3. Send work-assistant-skill.zip as a Document (paperclip > Document).
+4. Send: "Please start my work assistant setup using SKILL.md, beginning with connecting my task app."
+5. The next day, ask: "Do you still have the work-assistant skill and my working folder saved?"
+   If not, this app cannot keep files, and the assistant will say so.
+If the app cannot open zip files, send these as Documents instead:
+   work-assistant/SKILL.md, work-assistant/references/manual.md,
+   work-assistant/references/roles/README.md and your role file (for example references/roles/study-coach.md).
+
+Leave Memory empty: the assistant fills it in after setup (MEMORY.txt).
+The dashboard arrives as an .html file. Open it in Chrome or Safari.
+The assistant only reads your messages and never sends anything for you.
+
+----------------------------------------------------------------------------
+
+কীভাবে আপনার ওয়ার্ক অ্যাসিস্ট্যান্ট চালু করবেন
+
+অ্যাসিস্ট্যান্টটি একটি স্কিল: work-assistant-skill.zip। এর পাশের ফাইলগুলো (SOUL.txt, MEMORY.txt,
+PROJECT-INSTRUCTIONS.txt) আপনার জন্য, zip-এর ভেতরে নেই।
+
+ক. যে অ্যাপে স্কিল আপলোড করা যায় (যেমন Claude)
+১. Settings > Skills-এ work-assistant-skill.zip আপলোড করুন।
+২. অ্যাপে Custom instructions থাকলে সেখানে SOUL.txt-এর লেখা দিন।
+৩. নতুন চ্যাটে লিখুন: "Set up my work assistant."
+
+খ. যে অ্যাপে Project আছে, স্কিল আপলোড নেই (যেমন ChatGPT)
+১. Project খুলে Files-এ zip দিন।
+২. PROJECT-INSTRUCTIONS.txt-এর লেখা প্রজেক্টের Instructions বক্সে দিন।
+৩. প্রজেক্টে চ্যাট খুলে লিখুন: "Set up my work assistant using SKILL.md."
+
+গ. হোয়াটসঅ্যাপে Muse
+১. Muse-এর Soul-এ SOUL.txt-এর লেখা দিন (একবারই)।
+২. প্রথম মেসেজে PROJECT-INSTRUCTIONS.txt-এর লেখা পাঠান।
+৩. zip-টি Document হিসেবে পাঠান।
+৪. লিখুন: "Please start my work assistant setup using SKILL.md, beginning with connecting my task app."
+৫. পরের দিন জিজ্ঞেস করুন স্কিল আর ফাইল এখনো সেভ আছে কিনা।
+
+Memory খালি রাখুন; সেটআপের পর অ্যাসিস্ট্যান্ট নিজেই ভরবে।
+ড্যাশবোর্ড .html ফাইল হিসেবে আসবে; Chrome বা Safari দিয়ে খুলুন।
+অ্যাসিস্ট্যান্ট শুধু পড়ে; আপনার হয়ে কখনো কিছু পাঠায় না।

@@ -1,0 +1,375 @@
+{
+  "schema": 3,
+  "sample": true,
+  "workspace": "Rafiq Hasan, B2B software sales",
+  "timezone": "Asia/Dhaka",
+  "updatedAt": "2026-11-27T09:40:00+06:00",
+  "updatedBy": "ChatGPT",
+  "stages": [
+    "Lead",
+    "Meeting",
+    "Quote",
+    "Negotiation",
+    "Won",
+    "Lost"
+  ],
+  "groups": [
+    {
+      "id": "N",
+      "name": "Dhaka North",
+      "sub": "Gulshan, Banani, Uttara"
+    },
+    {
+      "id": "S",
+      "name": "Dhaka South",
+      "sub": "Motijheel, Dhanmondi"
+    }
+  ],
+  "items": [
+    {
+      "id": "DL-201",
+      "group": "N",
+      "title": "Apex Pharma",
+      "subtitle": "ERP licences, 40 users",
+      "value": 950000,
+      "stage": "Negotiation",
+      "keyDate": "2026-12-05",
+      "status": "at_risk"
+    },
+    {
+      "id": "DL-198",
+      "group": "N",
+      "title": "Meridian Foods",
+      "subtitle": "POS rollout, 12 outlets",
+      "value": 620000,
+      "stage": "Quote",
+      "keyDate": "2026-12-12",
+      "status": "on_track"
+    },
+    {
+      "id": "DL-203",
+      "group": "S",
+      "title": "Delta Clinic",
+      "subtitle": "Appointment system",
+      "value": 280000,
+      "stage": "Negotiation",
+      "keyDate": "2026-11-30",
+      "status": "late"
+    },
+    {
+      "id": "DL-205",
+      "group": "S",
+      "title": "Nova Textiles",
+      "subtitle": "HR module",
+      "value": 380000,
+      "stage": "Meeting",
+      "keyDate": "2026-12-20",
+      "status": "on_track"
+    },
+    {
+      "id": "DL-207",
+      "group": "S",
+      "title": "BlueBay Logistics",
+      "subtitle": "Fleet tracking",
+      "value": 1200000,
+      "stage": "Lead",
+      "keyDate": "2027-01-15",
+      "status": "on_track"
+    },
+    {
+      "id": "DL-190",
+      "group": "N",
+      "title": "City Hospital",
+      "subtitle": "Billing system",
+      "value": 740000,
+      "stage": "Won",
+      "keyDate": "2026-11-06",
+      "closedOn": "2026-11-06",
+      "status": "done"
+    },
+    {
+      "id": "DL-193",
+      "group": "S",
+      "title": "Shapla Garments",
+      "subtitle": "Payroll",
+      "value": 520000,
+      "stage": "Won",
+      "keyDate": "2026-11-14",
+      "closedOn": "2026-11-14",
+      "status": "done"
+    },
+    {
+      "id": "DL-196",
+      "group": "N",
+      "title": "Green Agro",
+      "subtitle": "Inventory app",
+      "value": 360000,
+      "stage": "Won",
+      "keyDate": "2026-11-24",
+      "closedOn": "2026-11-24",
+      "status": "done"
+    },
+    {
+      "id": "DL-199",
+      "group": "S",
+      "title": "Orion Retail",
+      "subtitle": "Loyalty app",
+      "value": 450000,
+      "stage": "Lost",
+      "keyDate": "2026-11-20",
+      "closedOn": "2026-11-20",
+      "status": "done"
+    }
+  ],
+  "chains": [
+    {
+      "item": "DL-201",
+      "process": "Closing",
+      "deadline": {
+        "label": "Expected close",
+        "date": "2026-12-05"
+      },
+      "steps": [
+        {
+          "step": "Proposal sent",
+          "start": "2026-11-10",
+          "planned": "2026-11-12",
+          "actual": "2026-11-12",
+          "status": "done"
+        },
+        {
+          "step": "Technical review",
+          "start": "2026-11-13",
+          "planned": "2026-11-18",
+          "actual": "2026-11-21",
+          "status": "done"
+        },
+        {
+          "step": "Licence count agreed",
+          "start": "2026-11-19",
+          "planned": "2026-11-24",
+          "revisedStart": "2026-11-22",
+          "revised": "2026-11-29",
+          "status": "in_progress"
+        },
+        {
+          "step": "Price agreed",
+          "start": "2026-11-25",
+          "planned": "2026-11-30",
+          "revisedStart": "2026-11-30",
+          "revised": "2026-12-03",
+          "status": "not_started"
+        },
+        {
+          "step": "Contract signed",
+          "start": "2026-12-01",
+          "planned": "2026-12-05",
+          "revisedStart": "2026-12-04",
+          "revised": "2026-12-08",
+          "status": "not_started"
+        }
+      ]
+    }
+  ],
+  "attention": [
+    {
+      "severity": "critical",
+      "title": "Delta Clinic close date is Sunday",
+      "detail": "They asked for 10% off. Your limit is 7%; a counter-offer is drafted",
+      "item": "DL-203",
+      "due": "2026-11-30"
+    },
+    {
+      "severity": "warning",
+      "title": "Apex: 5 days without an answer on licences",
+      "detail": "Contract slips past 5 Dec if the count is not agreed by Friday",
+      "item": "DL-201",
+      "due": "2026-11-29"
+    },
+    {
+      "severity": "info",
+      "title": "৳8.8 lakh still needed this month",
+      "detail": "Closing Apex and Delta Clinic covers half of it",
+      "item": null,
+      "due": null
+    }
+  ],
+  "waiting": [
+    {
+      "item": "DL-201",
+      "what": "Licence count confirmation",
+      "with": "Apex Pharma",
+      "since": "2026-11-22",
+      "status": "waiting"
+    },
+    {
+      "item": "DL-207",
+      "what": "RFP documents",
+      "with": "BlueBay Logistics",
+      "since": "2026-11-25",
+      "status": "waiting"
+    },
+    {
+      "item": "DL-198",
+      "what": "Outlet list",
+      "with": "Meridian Foods",
+      "since": "2026-11-26",
+      "status": "waiting"
+    }
+  ],
+  "agenda": [
+    {
+      "at": "2026-11-27T10:00",
+      "title": "Call Apex procurement",
+      "item": "DL-201",
+      "note": "Licence count"
+    },
+    {
+      "at": "2026-11-27T12:30",
+      "title": "Visit Meridian Foods",
+      "item": "DL-198",
+      "where": "Gulshan 2"
+    },
+    {
+      "at": "2026-11-27T16:00",
+      "title": "Demo for Nova Textiles",
+      "item": "DL-205",
+      "where": "Online"
+    },
+    {
+      "at": "2026-11-28T11:00",
+      "title": "Delta Clinic, price meeting",
+      "item": "DL-203",
+      "where": "Dhanmondi 27"
+    },
+    {
+      "at": "2026-11-30T15:00",
+      "title": "Weekly review with manager",
+      "item": null
+    }
+  ],
+  "tasks": {
+    "list": "Work · Sales",
+    "asOf": "2026-11-27T09:40:00+06:00",
+    "items": [
+      {
+        "title": "Follow up Apex on licence count",
+        "due": "2026-11-26",
+        "item": "DL-201",
+        "notes": "Ask for the final user list",
+        "status": "open"
+      },
+      {
+        "title": "Prepare demo data for Nova",
+        "due": "2026-11-27",
+        "time": "14:00",
+        "item": "DL-205",
+        "notes": "Use the garments sample company",
+        "status": "open"
+      },
+      {
+        "title": "Send revised quote to Meridian",
+        "due": "2026-11-27",
+        "time": "15:00",
+        "item": "DL-198",
+        "notes": "Discount up to 5%, valid till 15 Dec",
+        "status": "open"
+      },
+      {
+        "title": "Collect PO copy from Green Agro",
+        "due": "2026-11-29",
+        "item": "DL-196",
+        "status": "open"
+      },
+      {
+        "title": "Book meeting with BlueBay IT head",
+        "due": "2026-12-02",
+        "item": "DL-207",
+        "status": "open"
+      },
+      {
+        "title": "Call City Hospital about the invoice",
+        "due": "2026-11-26",
+        "item": "DL-190",
+        "status": "done",
+        "doneOn": "2026-11-26"
+      }
+    ]
+  },
+  "mail": {
+    "asOf": "2026-11-27T09:40:00+06:00",
+    "unread": 9,
+    "important": 2,
+    "needsReply": [
+      {
+        "from": "Farhana, Delta Clinic",
+        "subject": "Re: Final price",
+        "item": "DL-203",
+        "received": "2026-11-26"
+      },
+      {
+        "from": "Imran, Meridian Foods",
+        "subject": "Outlet go-live order",
+        "item": "DL-198",
+        "received": "2026-11-25"
+      },
+      {
+        "from": "BlueBay IT",
+        "subject": "Questions on GPS hardware",
+        "item": "DL-207",
+        "received": "2026-11-27"
+      }
+    ],
+    "savedForLater": []
+  },
+  "custom": {
+    "salesTarget": {
+      "title": "November target",
+      "target": 2500000,
+      "achieved": 1620000,
+      "daysInMonth": 30,
+      "wins": [
+        {
+          "date": "2026-11-01",
+          "value": 0
+        },
+        {
+          "date": "2026-11-06",
+          "value": 740000
+        },
+        {
+          "date": "2026-11-14",
+          "value": 520000
+        },
+        {
+          "date": "2026-11-24",
+          "value": 360000
+        },
+        {
+          "date": "2026-11-27",
+          "value": 0
+        }
+      ]
+    }
+  },
+  "activity": [
+    {
+      "at": "2026-11-27T09:20:00+06:00",
+      "text": "Moved Apex close to 8 Dec",
+      "evidence": "No reply on licence count since 22 Nov",
+      "item": "DL-201"
+    },
+    {
+      "at": "2026-11-26T17:05:00+06:00",
+      "text": "Closed \"Call City Hospital about the invoice\"",
+      "evidence": "Ticked in Google Tasks",
+      "item": "DL-190"
+    },
+    {
+      "at": "2026-11-24T18:30:00+06:00",
+      "text": "Marked Green Agro as won",
+      "evidence": "Signed PO by email",
+      "item": "DL-196"
+    }
+  ]
+}
