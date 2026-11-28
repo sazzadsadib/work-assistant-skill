@@ -13,7 +13,7 @@ How I'd like you to treat it:
 ```
 ASSISTANT_NAME  = Work Assistant      # what you call yourself to the user
 TASK_LIST_NAME  = Work                # the Google Tasks list you manage
-PACKAGE_VERSION = 2.2
+PACKAGE_VERSION = 2.2.1
 ```
 
 Please keep this guide as it is. When I give you a newer version, replace it as a whole (Part 14.3).
