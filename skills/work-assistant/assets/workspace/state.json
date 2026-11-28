@@ -1,0 +1,75 @@
+{
+  "schema": 2,
+  "packageVersion": "2.2",
+  "workspacePath": null,
+  "owner": {
+    "name": null,
+    "language": null,
+    "timezone": null,
+    "workingDays": [],
+    "holidays": [],
+    "chat": null,
+    "handles": {}
+  },
+  "setup": {
+    "stage": "not started",
+    "done": [],
+    "startedAt": null,
+    "finishedAt": null
+  },
+  "platform": {
+    "agent": null,
+    "note": null,
+    "mode": "full",
+    "canSchedule": null,
+    "canRunCode": null,
+    "hasBrowser": null,
+    "canWriteFiles": null,
+    "canSendFiles": null,
+    "canPublishPages": null,
+    "connectors": []
+  },
+  "accounts": {
+    "assistant": {
+      "address": null,
+      "createdAt": null
+    },
+    "tasks": {
+      "account": null,
+      "listId": null,
+      "listName": null
+    },
+    "calendar": {
+      "account": null,
+      "calendarId": null
+    }
+  },
+  "channels": [],
+  "dashboard": {
+    "mode": "file",
+    "lastBuiltAt": null,
+    "lastSentAt": null,
+    "link": null,
+    "host": null
+  },
+  "run": {
+    "lastCheckIn": null,
+    "lastCheckInResult": null,
+    "runningSince": null,
+    "tasksLastSync": null,
+    "consecutiveFailures": 0
+  },
+  "refs": {},
+  "messages": {
+    "date": null,
+    "sentToday": 0,
+    "lastSummaryAt": null,
+    "said": {}
+  },
+  "questions": {
+    "asked": [],
+    "pending": [],
+    "lastAskedOn": null
+  },
+  "issues": []
+}

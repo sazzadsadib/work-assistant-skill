@@ -1,33 +1,27 @@
 # Dashboard
 
-`site/index.html` is a locked template. `build.mjs` copies it and embeds:
-- `data.json` in `<script id="workos-data" type="application/json">`;
-- `dashboard.json` in `<script id="workos-layout" type="application/json">`;
-- every `site/components/*.js` as `<script class="workos-component">`.
+`site/index.html` is a fixed template. `build.mjs` copies it and puts inside it:
 
-JSON is escaped (`<` becomes `<`; U+2028 and U+2029 are escaped) so data cannot end the script tag.
+- `data.json`, in `<script id="workos-data" type="application/json">`;
+- `dashboard.json`, in `<script id="workos-layout" type="application/json">`;
+- each file in `site/components/`, as a `workos-component` script.
+
+In the embedded JSON every `<` is written as `\u003c`, and the two Unicode line separators (2028 and 2029) are escaped, so data can't close the script tag.
 
 ## Panels
 
-Built in: `groupFilter`, `tiles`, `groupHealth`, `pipeline`, `calendar`, `schedule`, `attention`, `tasks`, `agenda`, `itemTable`, `waiting`, `mail` (shown as Messages), `levels`, `goals`, `habits`, `practice`, `activity`.
+`groupFilter`, `tiles`, `groupHealth`, `pipeline`, `calendar`, `schedule`, `attention`, `tasks`, `agenda`, `itemTable`, `waiting`, `mail` (shown as Messages), `levels`, `goals`, `habits`, `practice`, `activity`.
 
-The layout in `dashboard.json` picks panels and their order. A panel with no data hides itself.
+`dashboard.json` picks the panels and their order. A panel with no data hides itself.
 
 ## Custom panels
 
-```js
-WorkOS.register("sales-target", {
-  title: "Target",
-  has: (d) => !!d.target,
-  render: (d, k) => k.h("div", { class: "card" }, k.h("b", {}, d.target.done + " / " + d.target.goal)),
-});
-```
+A component calls `WorkOS.register(name, { title, has, render })` and builds its markup with the `k.h` helpers. The working example is [`sales-target.js`](../skills/work-assistant/assets/workspace/site/examples/sales/components/sales-target.js), and the rules are in manual Part 11.3.
 
-Rules, checked by `check.mjs`: no network calls, no `eval`, no `innerHTML`, no outside scripts. A failing panel shows an error in its own box; the rest of the page still works. Example: `site/examples/sales/components/sales-target.js`.
+The check refuses a component that uses web addresses, `fetch`, storage, `eval`, script tags, its own colours or fonts, or `!important`. If a component fails while running, only its own panel goes blank.
 
-## Modes
+## File and served modes
 
-- **File** (default): the owner opens the HTML file. It shows "Saved copy" and the time it was made, and a "stale" chip after 24 hours.
-- **Served**: if the folder is served, the page reloads data every 60 seconds.
+Normally the owner opens the HTML file. The header says "Saved copy" with the time, and turns amber after a day. If someone serves the `site` folder instead, the page reloads its data every minute.
 
-Times are shown in `data.timezone`.
+Times are shown in the time zone in `data.json`.

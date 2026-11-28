@@ -1,15 +1,27 @@
 # Changelog
 
-## v2.1 (2026-11-29)
+## 2.2 (2026-11-29)
 
-First public release.
+Fixed
+- Part of the manual was saved with the wrong text encoding in 2.1: non-English examples, bullets and some symbols were unreadable.
+- The check script didn't strip a byte order mark from JSON files.
 
-- Standard Agent Skill layout: `SKILL.md`, `references/`, `assets/`.
-- 16 standing rules, including the task gate (no task without a due date), receipts after every task change, and act/ask/never autonomy.
-- Task app first: Google Tasks by default; hourly sync with missing-date, passed-deadline and all-done conversations.
-- Read-only channels: email, Slack/Teams, forwarded WhatsApp; intake by conversation when there are none.
-- One-file dashboard with a locked design, 17 built-in panels and a custom panel kit.
-- `check.mjs` (schema, timezone, secrets, private folders, read-only channels, task rules) and `build.mjs` (refuses to build if the check fails).
-- 11 role files, learning engine with spaced review, sensitive mode.
-- 6 examples: merchandising, sales, workshop, interiors, student, job seeker.
-- Owner texts (`owner/`) and install guides for Claude, Claude Code, OpenClaw, Hermes, ChatGPT, Muse, Gemini and others.
+Added
+- One-message install: `INSTALL.md` tells the agent how to add the skill, save a memory note and start setup. The skill never edits agent instruction files.
+- International defaults: dashboard dates and numbers follow a locale, the week can start on any day, phone number checks cover international formats.
+- A note for each platform that the assistant reads: Claude app, Claude Code, OpenClaw, Hermes Agent, ChatGPT and Codex, Gemini, Muse, others.
+- Light mode for apps that can't keep files.
+- Rules for chat channels: short messages, no tables, nothing about the owner in group chats.
+- Claude Code plugin listing, `openclaw` branch, Gemini package, one-file guide and dashboard template.
+- Tests for garbled text, the description length, standard frontmatter and matching platform notes.
+
+Changed
+- Examples, sample data and defaults are no longer tied to any one country.
+- Removed the `owner/` texts and per-platform guides; installation no longer needs them.
+- The skill moved from `skill/` to `skills/work-assistant/`.
+- The description is now short enough for claude.ai and OpenClaw.
+- Documentation rewritten in plainer language.
+
+## 2.1 (2026-11-29)
+
+First public version: the skill, 11 role files, the one-file dashboard with six examples, owner texts and install guides.

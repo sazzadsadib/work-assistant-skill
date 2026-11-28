@@ -1,0 +1,12 @@
+{
+  "name": "work-assistant-marketplace",
+  "description": "A work assistant skill for any job or study.",
+  "owner": { "name": "sazzadsadib" },
+  "plugins": [
+    {
+      "name": "work-assistant",
+      "source": "./",
+      "description": "Keeps one person's tasks, deadlines, reminders and dashboard in order."
+    }
+  ]
+}

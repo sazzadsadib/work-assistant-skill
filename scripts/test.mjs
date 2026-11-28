@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const skill = join(root, "skill", "work-assistant");
+const skill = join(root, "skills", "work-assistant");
 const errors = [];
 const ok = (m) => console.log("ok    " + m);
 const bad = (m) => { errors.push(m); console.log("FAIL  " + m); };
@@ -21,7 +21,7 @@ function walk(d, out = []) {
 }
 
 // 1. SKILL.md frontmatter
-const md = readFileSync(join(skill, "SKILL.md"), "utf8").replace(/^﻿/, "");
+const md = readFileSync(join(skill, "SKILL.md"), "utf8").replace(/^\uFEFF/, "");
 const fm = md.match(/^---\r?\n([\s\S]*?)\r?\n---/);
 if (!fm) bad("SKILL.md has no frontmatter");
 else {
@@ -31,9 +31,24 @@ else {
   else if (name !== "work-assistant") bad("SKILL.md name must match the folder name (work-assistant)");
   else ok("SKILL.md name: " + name);
   if (!desc) bad("SKILL.md has no description");
-  else if (desc.length > 1024) bad("SKILL.md description is " + desc.length + " chars (max 1024)");
+  else if (desc.length > 160) bad("SKILL.md description is " + desc.length + " chars (keep it at 160 or less: claude.ai allows 200, OpenClaw recommends 160)");
   else ok("SKILL.md description: " + desc.length + " chars");
+  const allowed = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"];
+  const extra = [...fm[1].matchAll(/^([A-Za-z_-]+):/gm)].map((m) => m[1]).filter((k) => !allowed.includes(k));
+  extra.length ? bad("SKILL.md frontmatter keys that claude.ai rejects: " + extra.join(", ")) : ok("SKILL.md frontmatter uses only standard keys");
+  if (md.split("\n").length > 500) bad("SKILL.md is over 500 lines");
 }
+for (const f of walk(skill)) {
+  if (statSync(f).size > 256 * 1024) bad("over 256 KiB (OpenClaw rejects it): " + relative(root, f));
+}
+const rules = (t) => new Set([...t.matchAll(/^(\d{1,2})\. /gm)].map((m) => +m[1]).filter((n) => n <= 16));
+const rulesBlock = (md.split("## Standing rules")[1] || "").split("## Every time")[0];
+rules(rulesBlock).size === 16 ? ok("SKILL.md has 16 standing rules") : bad("SKILL.md should have 16 standing rules");
+const notes = [...md.matchAll(/references\/platforms\/([a-z-]+)\.md/g)].map((m) => m[1] + ".md").sort();
+const onDisk = readdirSync(join(skill, "references", "platforms")).sort();
+JSON.stringify(notes) === JSON.stringify(onDisk) ? ok("platform notes: " + onDisk.length) : bad("platform notes in SKILL.md and on disk differ");
+const market = JSON.parse(readFileSync(join(root, ".claude-plugin", "marketplace.json"), "utf8"));
+market.name && market.owner?.name && market.plugins?.[0]?.source === "./" ? ok("Claude plugin listing") : bad("bad .claude-plugin/marketplace.json");
 
 // 2. Files the manual and SKILL.md point to exist
 for (const f of ["references/manual.md", "references/roles/README.md", "assets/workspace/check.mjs", "assets/workspace/build.mjs",
@@ -47,14 +62,29 @@ for (const r of new Set(roleLinks)) {
 
 // 3. JSON files parse
 for (const f of walk(skill).filter((p) => p.endsWith(".json"))) {
-  try { JSON.parse(readFileSync(f, "utf8").replace(/^﻿/, "")); }
+  try { JSON.parse(readFileSync(f, "utf8").replace(/^\uFEFF/, "")); }
   catch (e) { bad("bad JSON: " + relative(root, f) + " (" + e.message + ")"); }
 }
 ok("all JSON files parse");
 
-// 4. Owner texts
-const soul = readFileSync(join(root, "owner", "SOUL.txt"), "utf8");
-soul.length <= 4000 ? ok("owner/SOUL.txt: " + soul.length + " chars") : bad("owner/SOUL.txt is over 4000 chars; many instruction boxes cut it off");
+// 4. Install page and links
+const install = readFileSync(join(root, "INSTALL.md"), "utf8");
+for (const need of ["openclaw skills install", "hermes skills install", "gemini skills install", "Memory note", "work-assistant-skill.zip", "work-assistant-guide.md"]) {
+  if (!install.includes(need)) bad("INSTALL.md is missing: " + need);
+}
+const note = (md.split("## Memory note")[1] || "").match(/```\r?\n([\s\S]*?)```/)?.[1].trim() || "";
+note && note.length <= 600 ? ok("memory note: " + note.length + " chars") : bad("SKILL.md needs a memory note of 600 characters or less");
+for (const f of walk(skill)) {
+  if (/\b(AGENTS|CLAUDE|GEMINI|SOUL)\.md\b/.test(readFileSync(f, "utf8"))) bad("the skill must not point an agent at its instruction files: " + relative(root, f));
+}
+let links = 0;
+for (const f of walk(root).filter((p) => p.endsWith(".md") && !/[\\/](\.git|dist|node_modules)[\\/]/.test(p))) {
+  for (const m of readFileSync(f, "utf8").matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)(#[^)]*)?\)/g)) {
+    links++;
+    if (!existsSync(join(dirname(f), m[1]))) bad("broken link in " + relative(root, f) + ": " + m[1]);
+  }
+}
+ok("checked " + links + " local links");
 
 // 5. Starter + examples: check and build in a temp copy
 const tmp = mkdtempSync(join(tmpdir(), "wa-test-"));
@@ -88,8 +118,14 @@ rmSync(tmp, { recursive: true, force: true });
 const textFiles = walk(root).filter((p) => !/[\\/](\.git|dist|node_modules)[\\/]/.test(p) && /\.(md|txt|json|mjs|js|html|yml)$/.test(p));
 const secret = /(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
 const email = /[A-Za-z0-9._%+-]+@(gmail|yahoo|hotmail|outlook)\.com/i;
+// Text read with the wrong encoding and saved again shows these character pairs.
+const garbled = new RegExp([[0xe2, 0x20ac], [0xc2, 0xb7], [0xe0, 0xa6], [0xe0, 0xa7], [0xc3, 0xa9], [0xc3, 0x2014], [0xef, 0xbb]]
+  .map((p) => String.fromCharCode(...p)).concat(String.fromCharCode(0xfffd)).join("|"));
+const longDash = new RegExp("[" + String.fromCharCode(0x2013, 0x2014) + "]");
 for (const f of textFiles) {
   const t = readFileSync(f, "utf8");
+  if (garbled.test(t)) bad("garbled characters in " + relative(root, f));
+  if (/\.(md|txt)$/.test(f) && longDash.test(t)) bad("em or en dash in " + relative(root, f));
   if (secret.test(t)) bad("looks like a secret in " + relative(root, f));
   if (email.test(t)) bad("personal email address in " + relative(root, f));
 }
